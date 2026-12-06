@@ -169,9 +169,12 @@
     /* Publications */
     .pub { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
     .pub:first-of-type { padding-top: 0; }
-    .pubgroup { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 1rem; }
-    .pubgroup:not(:first-child) { margin-top: 2.25rem; }
-    .pubgroup + .pub { padding-top: 0; }
+    .pubyear { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 1.75rem; }
+    .pubyear + .pubyear { border-top: 1px solid var(--rule); padding-top: 1.75rem; margin-top: .25rem; }
+    .pubyear__label { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.01em; }
+    .pubyear__list .pub:first-child { padding-top: 0; }
+    .pubyear__list .pub:last-child { border-bottom: 0; padding-bottom: 1.75rem; }
+    .pub .tags { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .45rem; font-family: var(--sans); font-size: .8rem; color: var(--ink-3); }
     .pub:last-child { border-bottom: 0; }
     .pub img, .pub video {
       display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px;
@@ -233,6 +236,8 @@
       .cover__inner { justify-content: center; padding: 4.3rem 1rem 0; }
       .cover h1 { font-size: 2.05rem; }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
+      .pubyear { grid-template-columns: 1fr; }
+      .pubyear__label { font-size: 1.5rem; margin-bottom: .9rem; }
       .pub img, .pub video { max-width: 22rem; }
       .ledger > li { grid-template-columns: 1fr; gap: .1rem; }
       .ledger .when { padding-top: 0; }
@@ -313,50 +318,62 @@
     <h2>Publications<span class="note meta">* Equal contribution</span></h2>
     <div class="folio__body">
 
-      <h3 class="pubgroup">Selected publications</h3>
-
-      <article class="pub featured">
+      <div class="pubyear">
+        <h3 class="pubyear__label">2026</h3>
+        <div class="pubyear__list">
+      <article class="pub">
         <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></a>
         <div>
           <a class="title" href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</a>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Peilin Feng*, Wenbin Wang, Soujanya Poria</div>
           <div class="venue"><span class="status">In review · CVPR 2027</span><span>arXiv 2026</span><a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2611.32884" target="_blank" rel="noopener">PDF</a></div>
+          <div class="tags"><span>#Agentic AI</span><span>#Reinforcement Learning</span><span>#Reasoning</span><span>#Multimodality</span></div>
           <p class="summary">Agents on long tasks often commit to an answer before they have enough evidence. RLVB uses the exact posterior from the simulator to reward gathering more evidence while several answers remain possible, and committing once the evidence is sufficient. It needs no judge, critic or reward model. We also introduce Pro-Worlds, a benchmark of visual puzzles.</p>
         </div>
       </article>
-
-      <article class="pub featured">
+      <article class="pub">
         <a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener"><img src="images/post-reasoning.jpg" alt="Meta-analysis of Post-Reasoning improvements across benchmarks" loading="lazy"></a>
         <div>
           <a class="title" href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">Post-Reasoning: Improving the Performance of Non-Thinking Models at Negligible Cost</a>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Rishabh Bhardwaj*, Soujanya Poria</div>
           <div class="venue"><span class="status">In review · ICLR 2027</span><span>arXiv 2026</span><a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2605.06165" target="_blank" rel="noopener">PDF</a></div>
+          <div class="tags"><span>#Reasoning</span><span>#Efficiency</span><span>#LLMs</span></div>
           <p class="summary">Instruction-tuned models answer first and then justify, so no reasoning tokens come before the answer. This improves performance in 84.62% of 117 model–benchmark settings, and supervised post-reason tuning raises that to 91.11%.</p>
         </div>
       </article>
+        </div>
+      </div>
 
-      <h3 class="pubgroup">Preprints</h3>
-
+      <div class="pubyear">
+        <h3 class="pubyear__label">2025</h3>
+        <div class="pubyear__list">
       <article class="pub">
         <a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener"><img src="images/sae-multilingual.jpg" alt="Cross-linguistic embedding similarity between English and nine languages across layers" loading="lazy"></a>
         <div>
           <a class="title" href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">Uncovering Cross-Linguistic Disparities in LLMs using Sparse Autoencoders</a>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>, Jalil Huseynov, Yang Zhang</div>
           <div class="venue"><span class="status">Preprint</span><span>arXiv 2025</span><a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2507.18918" target="_blank" rel="noopener">PDF</a></div>
+          <div class="tags"><span>#Interpretability</span><span>#Multilinguality</span></div>
         </div>
       </article>
+        </div>
+      </div>
 
-      <h3 class="pubgroup">Conference papers</h3>
-
+      <div class="pubyear">
+        <h3 class="pubyear__label">2024</h3>
+        <div class="pubyear__list">
       <article class="pub">
         <a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener"><img src="images/wound-healing.jpg" alt="Overall architecture of the wound healing prediction method" loading="lazy"></a>
         <div>
           <a class="title" href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">Machine Learning for Prognostication: Harnessing Chronic Wound Registry Data for Predicting Wound Healing Outcomes</a>
           <div class="authors"><strong>Richmond J. X. Sin</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
           <div class="venue"><span class="status">RAAI 2024</span><span>International Conference on Robotics, Automation, and Artificial Intelligence</span><a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">IEEE Xplore</a></div>
+          <div class="tags"><span>#Healthcare</span><span>#Machine Learning</span></div>
           <p class="summary">A gradient boosting model that uses data from a patient's first visit to predict whether a chronic wound heals within 1, 3, or 6 months (AUC 0.80, 0.74, 0.70). Work done at A*STAR.</p>
         </div>
       </article>
+        </div>
+      </div>
 
     </div>
   </section>
