@@ -1,0 +1,74 @@
+# Richmond Sin — personal research website
+
+Single-page static site for Richmond Sin Jing Xuan (PhD candidate in AI, NTU).
+Live at https://richmondsin.github.io, served by GitHub Pages from `main` of
+`github.com/richmondsin/richmondsin.github.io`. Pushing to `main` updates the live
+site within about a minute. There is no build step.
+
+## Files
+
+- `index.html` — the whole site: markup, inline CSS (top of file) and a small inline script (bottom).
+  Sections are marked with `<!-- ===== Name ===== -->` comments.
+- `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `profile.jpg` (portrait),
+  paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.jpg`, `sae-multilingual.jpg`, `wound-healing.jpg`).
+- `README.md` — short how-to for the owner.
+
+Preview locally: `python3 -m http.server 8124` in this folder, then open http://127.0.0.1:8124.
+Check desktop, phone (375px) and dark mode before pushing.
+
+## Design
+
+- Editorial look inspired by (not copied from) https://soujanyaporia.github.io: warm paper background,
+  section titles in a left margin column ("folio" layout), thin rules between sections.
+- Fonts (Google Fonts): **Cormorant Garamond 500** for the name on the cover; **Newsreader** for body text,
+  section titles and paper titles; **Instrument Sans** for small labels, dates, links and tags.
+- Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`.
+- Dark mode: tokens redefined under `prefers-color-scheme: dark` and `[data-theme="dark"]`; a toggle in the nav stores the choice in localStorage.
+
+## Cover (top of page)
+
+- Photo: the owner's twilight Alps shot. **Original:** `/Users/richmondsin/Desktop/Travels/Photos/Chamonix Ski Trip/Edited (176 of 555).jpeg` (6000×4000).
+  All three cover files use the crop box `(0, 330, 6000, 3330)` of that original, resized to:
+  `cover.jpg` 3200×1600 (default), `cover-sm.jpg` 1600×800 (phones ≤640px), `cover-xl.jpg` 4800×2400 (≥1261px on 2× screens).
+  Always regenerate from the original, never from the web copies (they were blurry when made from a 2000px copy).
+- Shape: `height: max(19.5rem, 33.333vw)` (3:1) on desktop; tablets (641–1260px) and phones have their own rules.
+  Do **not** use `aspect-ratio` + `min-height` here — it forced the cover wider than the screen on phones.
+- Only the name (`<h1>`) and a short gold rule sit on the cover. No subtitle (the bio already says PhD/NTU).
+- The name is centred vertically in the open sky and must never overlap the mountains, at any width.
+  Its top padding is tuned per range (desktop `max(2.6rem, calc(7.32vw - 1.65rem))`, tablets `calc(4.08vw + 2rem)`, phones `4.3rem`).
+  If you change the cover photo, its framing (`background-position`), the cover height or the name size, re-verify at widths
+  320, 375, 430, 660, 768, 1024, 1150, 1300, 1440, 1920 and 2560: map the photo's skyline into the cover box and check the
+  gap between the name/rule and the peaks (it was ≥38px everywhere) and that `document.documentElement.scrollWidth` equals the viewport width.
+
+## Profile photo
+
+- `images/profile.jpg` 800×1000 (4:5 portrait, head to waist). **Original:** `/Users/richmondsin/Desktop/Personal/Profile Photo.jpg` (6000×4000);
+  crop box `(1700, 0, 4900, 4000)`.
+- On desktop/tablet it is vertically **centred** against the bio text (the owner chose centred, not top-aligned). Phones stack it above the bio.
+
+## Caching
+
+Images that get replaced keep their filename, so their links carry a version tag
+(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`). **Bump the tag whenever you replace a file**,
+or browsers keep showing the old one.
+
+## Content rules (decided by the owner)
+
+- No phone number anywhere on the site. Email, Google Scholar, LinkedIn and GitHub links are fine.
+- Do not mention DSO National Laboratories (role and awards were removed on purpose).
+- Bio: "PhD candidate in AI at NTU (linked), supported by the AISG PhD Fellowship. I'm grateful to be supervised by
+  Prof. Soujanya Poria (linked) in DeCLaRe Lab (linked, https://declare-lab.github.io/)." Research interests stay general:
+  reasoning and efficiency in LLMs, AI agents, embodied AI, interpretability. NUS is plain text (no link).
+- Publications are grouped **by year** (2026, 2025, 2024), each with grey `#` keyword tags. Not split into selected/preprints.
+- The sparse-autoencoder paper (arXiv 2507.18918) stays listed as a plain preprint — no summary, and don't feature or describe it elsewhere.
+- The official degree title in Education stays "Ph.D. in Electrical and Electronic Engineering (AI Research)".
+- Awards follow the owner's LinkedIn honours list: five most recent shown, the rest behind "Show more awards".
+- Keep the writing plain: no em dashes in visible text.
+
+## Related places (not in this repo)
+
+- **GitHub profile README:** repo `richmondsin/richmondsin`. Personal, general tone (no NTU/supervisor/papers there).
+  Banner `banner-alps-hd.jpg` is 3000×900 from crop `(0, 690, 6000, 2490)` of the same Alps original, with "Richmond Sin" in
+  Cormorant Garamond 500 and a gold rule. GitHub caches README images, so give a changed banner a **new filename**.
+- **LinkedIn banner:** `/Users/richmondsin/Desktop/Personal/LinkedIn banner.jpg`, 3168×792 from crop `(0, 820, 6000, 2320)`, no text.
+- **arXiv profile** homepage URL points to https://richmondsin.github.io/.
