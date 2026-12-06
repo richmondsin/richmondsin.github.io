@@ -105,7 +105,7 @@
       height: max(19.5rem, 33.333vw);   /* 3:1 shape keeps photo and text in proportion */
       background:
         linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%),
-        url("images/cover.jpg") center 54% / cover no-repeat;
+        url("images/cover.jpg?v=3") center 54% / cover no-repeat;
       scroll-margin-top: 4rem;
     }
     /* Fade the photo into the page; extends 2px past the edge so no hairline shows */
@@ -116,7 +116,7 @@
     }
     .cover__inner { position: relative; z-index: 1; }
     /* Text sits over the centre-right of the photo, where the skyline is lowest */
-    .cover__inner { display: flex; justify-content: flex-end; padding: clamp(1.1rem, 2.4vw, 2.1rem) 11vw 0 0; }
+    .cover__inner { display: flex; justify-content: flex-end; padding: clamp(1.9rem, 3.6vw, 3.1rem) 11vw 0 0; }
     .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 1px 3px rgba(8, 14, 30, .45), 0 2px 24px rgba(12, 22, 45, .6); }
     .cover h1 {
       font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
@@ -204,6 +204,10 @@
     .to-top.show { opacity: 1; pointer-events: auto; }
 
     /* ---------- Responsive ---------- */
+    /* Large high-resolution screens get an extra-sharp cover */
+    @media (min-width: 1261px) and (min-resolution: 2dppx) {
+      .cover { background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-xl.jpg?v=1"); }
+    }
     /* Tablets: a touch more sky so the title clears the peaks */
     @media (min-width: 641px) and (max-width: 1260px) {
       .cover { height: max(21.5rem, 33.333vw); background-position: center 34%, center 34%; }
@@ -224,10 +228,10 @@
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
         height: 24rem; background-position: 100% 0, 100% 0;
-        background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg");
+        background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
       }
       .cover__role { font-size: .85rem; padding: 0 .5rem; }
-      .cover__inner { justify-content: center; padding: 1.75rem 1rem 0; }
+      .cover__inner { justify-content: center; padding: 2.6rem 1rem 0; }
       .cover h1 { font-size: 2.05rem; }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
       .pub img, .pub video { max-width: 22rem; }
@@ -266,7 +270,7 @@
     <div class="cover__text">
       <h1>Richmond Sin <span class="nobr">Jing Xuan</span></h1>
       <hr class="cover__rule">
-      <p class="cover__role">PhD Candidate in AI Research<br>Nanyang Technological University</p>
+      <p class="cover__role">PhD Candidate in AI<br>Nanyang Technological University</p>
     </div>
   </div>
 </section>
