@@ -105,18 +105,18 @@
       min-height: clamp(18rem, 40vw, 30rem);
       background:
         linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%),
-        url("images/cover.jpg") center 32% / cover no-repeat;
+        url("images/cover.jpg") center 54% / cover no-repeat;
       scroll-margin-top: 4rem;
     }
     /* Fade the photo into the page; extends 2px past the edge so no hairline shows */
     .cover::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 45%;
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 34%;
       background: linear-gradient(to bottom, transparent 0%, var(--paper) 88%, var(--paper) 100%);
       pointer-events: none;
     }
     .cover__inner { position: relative; z-index: 1; }
-    .cover__inner { display: flex; justify-content: flex-end; padding-top: clamp(2.5rem, 6.5vw, 5.25rem); }
-    .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 2px 22px rgba(12, 22, 45, .45); margin-right: clamp(0rem, 5vw, 5rem); }
+    .cover__inner { display: flex; justify-content: flex-end; padding-top: clamp(1.75rem, 4vw, 3.5rem); }
+    .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 1px 3px rgba(8, 14, 30, .45), 0 2px 24px rgba(12, 22, 45, .6); margin-right: clamp(0rem, 5vw, 5rem); }
     .cover h1 {
       font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
       font-size: clamp(2.7rem, 1.4rem + 4.2vw, 5.1rem); margin: 0;
@@ -217,7 +217,7 @@
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
-        min-height: 21rem; background-position: 30% 30%, 30% 30%;
+        min-height: 21rem; background-position: 30% 46%, 30% 46%;
         background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg");
       }
       .cover__role { font-size: .85rem; padding: 0 .5rem; }
