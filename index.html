@@ -115,7 +115,7 @@
       padding: 16px 14px; border-radius: 10px; margin: 0 -14px;
     }
     .pub.featured { background: var(--highlight); }
-    .pub img {
+    .pub img, .pub video {
       width: 180px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px;
       border: 1px solid var(--thumb-border); display: block;
     }
@@ -177,7 +177,7 @@
       .profile { width: 150px; height: 150px; margin: 0 auto; grid-row: 1; }
       .intro h1 { font-size: 28px; }
       .pub { grid-template-columns: 1fr; gap: 12px; }
-      .pub img { width: 100%; max-width: 360px; }
+      .pub img, .pub video { width: 100%; max-width: 360px; }
       .two-col { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; }
       .row .when { text-align: left; }
@@ -248,7 +248,7 @@
     <p class="section-note">* Equal contribution. Highlighted papers are representative of my current research.</p>
 
     <div class="pub featured">
-      <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><img src="images/lazy-agents.webp" alt="Figure for Lazy Agents Answer Against Their Own Beliefs" loading="lazy"></a>
+      <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></a>
       <div>
         <a class="title" href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</a>
         <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Peilin Feng*, Wenbin Wang, Soujanya Poria</div>
@@ -444,6 +444,11 @@
 
     document.getElementById('toTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Respect reduced-motion preferences for animated thumbnails
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    }
   })();
 </script>
 </body>
