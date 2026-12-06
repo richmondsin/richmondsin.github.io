@@ -418,13 +418,25 @@
     <h2>Awards</h2>
     <div class="folio__body">
       <ul class="ledger">
-        <li><span class="when">2026</span><span>AISG PhD Fellowship</span></li>
-        <li><span class="when">2023</span><span>Gold Award, 23rd NUS School of Computing Term Project Showcase</span></li>
-        <li><span class="when">2023</span><span>NUS Community Impact (Mid-Term) Scholarship</span></li>
-        <li><span class="when">2022</span><span>NUS Student Life Award for Leadership Excellence (Distinction)</span></li>
-        <li><span class="when">2019</span><span>National Young Leaders Award (Merit)</span></li>
-        <li><span class="when">2018</span><span>Valedictorian, Anderson Junior College</span></li>
+        <li><span class="when">Jan 2026</span><div><div class="what">AISG PhD Fellowship</div><div class="where">AI Singapore</div></div></li>
+        <li><span class="when">Nov 2023</span><div><div class="what">Gold Award, 23rd NUS School of Computing Term Project Showcase (STePS)</div><div class="where">National University of Singapore</div></div></li>
+        <li><span class="when">Aug 2023</span><div><div class="what">NUS Community Impact (Mid-Term) Scholarship</div><div class="where">National University of Singapore</div></div></li>
+        <li><span class="when">May 2023</span><div><div class="what">A*STAR Research Internship Award (ARIA)</div><div class="where">A*STAR</div></div></li>
+        <li><span class="when">Oct 2022</span><div><div class="what">Student Life Award for Leadership (Distinction)</div><div class="where">National University of Singapore</div></div></li>
       </ul>
+
+      <details class="more">
+        <summary>Show more awards (7 more)</summary>
+        <ul class="ledger">
+          <li><span class="when">May 2019</span><div><div class="what">Non Mihi Solum Award</div><div class="where">Anderson Junior College · awarded to one student per cohort</div></div></li>
+          <li><span class="when">May 2019</span><div><div class="what">Valedictorian, Class of 2018</div><div class="where">Anderson Junior College · top student of the cohort</div></div></li>
+          <li><span class="when">Mar 2019</span><div><div class="what">National Young Leaders Award (Merit)</div><div class="where">Halogen Foundation Singapore</div></div></li>
+          <li><span class="when">Sep 2018</span><div><div class="what">Outstanding Leaders Award</div><div class="where">Anderson Junior College</div></div></li>
+          <li><span class="when">Jul 2018</span><div><div class="what">Singapore Police Force Book Prize</div><div class="where">Singapore Police Force · awarded to 20 junior college students nationwide each year</div></div></li>
+          <li><span class="when">May 2018</span><div><div class="what">SAF Young Leaders Award (SYLA)</div><div class="where">Singapore Armed Forces · about 20 recipients each year</div></div></li>
+          <li><span class="when">Apr 2018</span><div><div class="what">Destination Imagination Champion (Science)</div><div class="where">Destination Imagination Singapore</div></div></li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -493,6 +505,12 @@
 
     document.getElementById('toTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // "Show more" toggles switch their label to "Show fewer" when open
+    document.querySelectorAll('details.more').forEach(function (d) {
+      var s = d.querySelector('summary'), closed = s.textContent;
+      d.addEventListener('toggle', function () { s.textContent = d.open ? 'Show fewer' : closed; });
+    });
 
     // Respect reduced-motion preferences for animated thumbnails
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
