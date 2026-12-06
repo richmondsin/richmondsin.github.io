@@ -128,10 +128,10 @@
 
     /* ---------- Title page ---------- */
     .hero {
-      display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: start;
-      padding: 1.5rem 0 3rem;
+      display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: center;
+      padding: 2rem 0 3rem;
     }
-    .plate { margin: -7rem 0 0; position: relative; }
+    .plate { margin: 0; position: relative; }
     .plate img {
       display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px;
       background: var(--paper-raised); padding: .5rem; box-shadow: var(--shadow);
@@ -215,7 +215,6 @@
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 11rem 1fr; gap: 2rem; }
-      .plate { margin-top: -5rem; }
       .folio { grid-template-columns: 1fr; gap: 1.1rem 0; }
       .folio > h2 .note { display: inline; margin-left: .6rem; }
     }
@@ -224,7 +223,7 @@
       body { font-size: 1.08rem; }
       .nav .home { display: none; }
       .nav-links { flex: 1; }
-      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; }
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; align-items: start; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
         height: 24rem; background-position: 100% 0, 100% 0;
