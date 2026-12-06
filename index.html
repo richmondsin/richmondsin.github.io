@@ -116,7 +116,7 @@
     }
     .cover__inner { position: relative; z-index: 1; }
     /* Text sits over the centre-right of the photo, where the skyline is lowest */
-    .cover__inner { display: flex; justify-content: flex-end; padding: clamp(2.6rem, 4.8vw, 4.3rem) 11vw 0 0; }
+    .cover__inner { display: flex; justify-content: flex-end; padding: max(2.6rem, calc(7.32vw - 1.65rem)) 11vw 0 0;   /* centres the name in the open sky */ }
     .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 1px 3px rgba(8, 14, 30, .45), 0 2px 24px rgba(12, 22, 45, .6); }
     .cover h1 {
       font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
@@ -169,6 +169,9 @@
     /* Publications */
     .pub { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
     .pub:first-of-type { padding-top: 0; }
+    .pubgroup { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 1rem; }
+    .pubgroup:not(:first-child) { margin-top: 2.25rem; }
+    .pubgroup + .pub { padding-top: 0; }
     .pub:last-child { border-bottom: 0; }
     .pub img, .pub video {
       display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px;
@@ -181,7 +184,6 @@
     .pub .status { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
     .pub .venue a { font-weight: 500; }
     .pub .summary { margin: .6rem 0 0; font-size: 1.02rem; color: var(--ink-2); max-width: var(--measure); }
-    .pub.featured .title::after { content: "Selected"; margin-left: .55rem; vertical-align: .18em; font-family: var(--sans); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: .12rem .45rem; border-radius: 3px; }
 
     details.more { margin-top: .25rem; }
     details.more summary { cursor: pointer; list-style: none; font-family: var(--sans); font-size: .875rem; color: var(--accent); padding: .75rem 0 .25rem; }
@@ -210,6 +212,7 @@
     /* Tablets: a touch more sky so the title clears the peaks */
     @media (min-width: 641px) and (max-width: 1260px) {
       .cover { height: max(21.5rem, 33.333vw); background-position: center 34%, center 34%; }
+      .cover__inner { padding-top: calc(4.08vw + 2rem); }
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 11rem 1fr; gap: 2rem; }
@@ -227,7 +230,7 @@
         height: 24rem; background-position: 100% 0, 100% 0;
         background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
       }
-      .cover__inner { justify-content: center; padding: 3.4rem 1rem 0; }
+      .cover__inner { justify-content: center; padding: 4.3rem 1rem 0; }
       .cover h1 { font-size: 2.05rem; }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
       .pub img, .pub video { max-width: 22rem; }
@@ -310,6 +313,8 @@
     <h2>Publications<span class="note meta">* Equal contribution</span></h2>
     <div class="folio__body">
 
+      <h3 class="pubgroup">Selected publications</h3>
+
       <article class="pub featured">
         <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></a>
         <div>
@@ -330,6 +335,8 @@
         </div>
       </article>
 
+      <h3 class="pubgroup">Preprints</h3>
+
       <article class="pub">
         <a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener"><img src="images/sae-multilingual.jpg" alt="Cross-linguistic embedding similarity between English and nine languages across layers" loading="lazy"></a>
         <div>
@@ -338,6 +345,8 @@
           <div class="venue"><span class="status">Preprint</span><span>arXiv 2025</span><a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2507.18918" target="_blank" rel="noopener">PDF</a></div>
         </div>
       </article>
+
+      <h3 class="pubgroup">Conference papers</h3>
 
       <article class="pub">
         <a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener"><img src="images/wound-healing.jpg" alt="Overall architecture of the wound healing prediction method" loading="lazy"></a>
