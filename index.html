@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2323426e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'>R</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
       --paper: #f9f7f3;
@@ -27,6 +27,7 @@
       --highlight: #f1ede4;
       --shadow: 0 1px 2px rgba(28, 27, 25, .06), 0 8px 24px rgba(28, 27, 25, .08);
       --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --display: "Cormorant Garamond", "Newsreader", Georgia, serif;
       --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --page: 64rem;
       --gutter: 2rem;
@@ -98,24 +99,44 @@
     }
     .icon-btn:hover { color: var(--ink); border-color: var(--ink-3); }
 
+    /* ---------- Cover ---------- */
+    .cover {
+      position: relative;
+      min-height: clamp(18rem, 40vw, 30rem);
+      background:
+        linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%),
+        url("images/cover.jpg") center 32% / cover no-repeat;
+      scroll-margin-top: 4rem;
+    }
+    /* Fade the photo into the page; extends 2px past the edge so no hairline shows */
+    .cover::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 45%;
+      background: linear-gradient(to bottom, transparent 0%, var(--paper) 88%, var(--paper) 100%);
+      pointer-events: none;
+    }
+    .cover__inner { position: relative; z-index: 1; }
+    .cover__inner { display: flex; justify-content: flex-end; padding-top: clamp(2.5rem, 6.5vw, 5.25rem); }
+    .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 2px 22px rgba(12, 22, 45, .45); margin-right: clamp(0rem, 5vw, 5rem); }
+    .cover h1 {
+      font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
+      font-size: clamp(2.7rem, 1.4rem + 4.2vw, 5.1rem); margin: 0;
+    }
+    .nobr { white-space: nowrap; }
+    .cover__rule { width: 4.5rem; height: 2px; background: #f0be8c; margin: 1.05rem auto .85rem; border: 0; }
+    .cover__role { font-family: var(--sans); font-size: .95rem; letter-spacing: .04em; margin: 0; color: #eef2f8; }
+
     /* ---------- Title page ---------- */
     .hero {
       display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: start;
-      padding: 4.5rem 0 3rem;
+      padding: 1.5rem 0 3rem;
     }
-    .plate { margin: 0; }
+    .plate { margin: -7rem 0 0; position: relative; }
     .plate img {
       display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px;
       background: var(--paper-raised); padding: .5rem; box-shadow: var(--shadow);
     }
     .plate figcaption { margin-top: .75rem; text-align: center; }
-    .hero h1 {
-      font-family: var(--serif); font-weight: 500; letter-spacing: -.022em; line-height: 1.02;
-      font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.1rem); margin: 0 0 .9rem;
-    }
-    .hero .role { font-size: 1.3rem; font-weight: 500; margin: 0; }
-    .hero .affil { margin: .15rem 0 0; color: var(--ink-2); font-size: 1.02rem; }
-    .hero .statement { margin-top: 1.75rem; max-width: var(--measure); }
+    .hero .statement { margin-top: .25rem; max-width: var(--measure); }
     .hero .statement p { margin: 0 0 1rem; }
     .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .9rem; }
     .links a { color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
@@ -183,7 +204,8 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 11rem 1fr; gap: 2rem; padding-top: 3rem; }
+      .hero { grid-template-columns: 11rem 1fr; gap: 2rem; }
+      .plate { margin-top: -5rem; }
       .folio { grid-template-columns: 1fr; gap: 1.1rem 0; }
       .folio > h2 .note { display: inline; margin-left: .6rem; }
     }
@@ -192,8 +214,12 @@
       body { font-size: 1.08rem; }
       .nav .home { display: none; }
       .nav-links { flex: 1; }
-      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
-      .plate { max-width: 11rem; }
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; }
+      .plate { max-width: 10rem; margin: -2.5rem auto 0; }
+      .cover { min-height: 21rem; background-position: 30% 30%, 30% 30%; }
+      .cover__role { font-size: .85rem; padding: 0 .5rem; }
+      .cover__inner { justify-content: center; padding-top: 2.75rem; }
+      .cover__text { margin-right: 0; }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
       .pub img, .pub video { max-width: 22rem; }
       .ledger > li { grid-template-columns: 1fr; gap: .1rem; }
@@ -225,7 +251,18 @@
   </div>
 </nav>
 
-<main class="wrap" id="top">
+<!-- ===== Cover ===== -->
+<section class="cover" id="top" aria-label="Richmond Sin Jing Xuan">
+  <div class="wrap cover__inner">
+    <div class="cover__text">
+      <h1>Richmond Sin <span class="nobr">Jing Xuan</span></h1>
+      <hr class="cover__rule">
+      <p class="cover__role">PhD Candidate in AI Research · Nanyang Technological University</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
 
   <!-- ===== About ===== -->
   <header id="about" class="hero">
@@ -233,9 +270,6 @@
       <img src="images/profile.jpg" alt="Photo of Richmond Sin">
     </figure>
     <div>
-      <h1>Richmond Sin Jing Xuan</h1>
-      <p class="role">PhD Candidate in AI Research</p>
-      <p class="affil">Nanyang Technological University (NTU) · AISG PhD Fellow</p>
       <div class="statement">
         <p>I'm a PhD candidate in AI at <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, supported by the AISG PhD Fellowship. I'm grateful to be supervised by <a href="https://soujanyaporia.github.io/" target="_blank" rel="noopener">Prof. Soujanya Poria</a>.</p>
         <p>My research focuses on building AI systems that reason and act effectively. My interests include reasoning and efficiency in large language models, AI agents, embodied AI, and interpretability.</p>
