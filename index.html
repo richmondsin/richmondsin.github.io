@@ -116,7 +116,7 @@
     }
     .cover__inner { position: relative; z-index: 1; }
     /* Text sits over the centre-right of the photo, where the skyline is lowest */
-    .cover__inner { display: flex; justify-content: flex-end; padding: clamp(1.9rem, 3.6vw, 3.1rem) 11vw 0 0; }
+    .cover__inner { display: flex; justify-content: flex-end; padding: clamp(2.6rem, 4.8vw, 4.3rem) 11vw 0 0; }
     .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 1px 3px rgba(8, 14, 30, .45), 0 2px 24px rgba(12, 22, 45, .6); }
     .cover h1 {
       font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
@@ -124,7 +124,6 @@
     }
     .nobr { white-space: nowrap; }
     .cover__rule { width: 4.5rem; height: 2px; background: #f0be8c; margin: 1.05rem auto .85rem; border: 0; }
-    .cover__role { font-family: var(--sans); font-size: .95rem; line-height: 1.45; letter-spacing: .04em; margin: 0; color: #eef2f8; }
 
     /* ---------- Title page ---------- */
     .hero {
@@ -211,7 +210,6 @@
     /* Tablets: a touch more sky so the title clears the peaks */
     @media (min-width: 641px) and (max-width: 1260px) {
       .cover { height: max(21.5rem, 33.333vw); background-position: center 34%, center 34%; }
-      .cover__role { font-size: .88rem; }
     }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 11rem 1fr; gap: 2rem; }
@@ -229,8 +227,7 @@
         height: 24rem; background-position: 100% 0, 100% 0;
         background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
       }
-      .cover__role { font-size: .85rem; padding: 0 .5rem; }
-      .cover__inner { justify-content: center; padding: 2.6rem 1rem 0; }
+      .cover__inner { justify-content: center; padding: 3.4rem 1rem 0; }
       .cover h1 { font-size: 2.05rem; }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
       .pub img, .pub video { max-width: 22rem; }
@@ -269,7 +266,6 @@
     <div class="cover__text">
       <h1>Richmond Sin <span class="nobr">Jing Xuan</span></h1>
       <hr class="cover__rule">
-      <p class="cover__role">PhD Candidate in AI<br>Nanyang Technological University</p>
     </div>
   </div>
 </section>
@@ -283,7 +279,7 @@
     </figure>
     <div>
       <div class="statement">
-        <p>I'm a PhD candidate in AI at <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, supported by the AISG PhD Fellowship. I'm grateful to be supervised by <a href="https://soujanyaporia.github.io/" target="_blank" rel="noopener">Prof. Soujanya Poria</a>.</p>
+        <p>I'm a PhD candidate in AI at <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, supported by the AISG PhD Fellowship. I'm grateful to be supervised by <a href="https://soujanyaporia.github.io/" target="_blank" rel="noopener">Prof. Soujanya Poria</a> in <a href="https://declare-lab.github.io/" target="_blank" rel="noopener">DeCLaRe Lab</a>.</p>
         <p>My research focuses on building AI systems that reason and act effectively. My interests include reasoning and efficiency in large language models, AI agents, embodied AI, and interpretability.</p>
         <p>Before my PhD, I completed a BSc (Hons) in Data Science and Analytics at the <a href="https://nus.edu.sg/" target="_blank" rel="noopener">National University of Singapore</a>, where I did research at the NUS Deep Learning Lab and WING.NUS.</p>
       </div>
