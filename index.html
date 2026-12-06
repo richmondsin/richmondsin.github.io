@@ -8,194 +8,208 @@
   <meta property="og:title" content="Richmond Sin Jing Xuan">
   <meta property="og:description" content="PhD candidate in AI research · LLM reasoning, agents, interpretability">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f4a7a'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='white'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2323426e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'>R</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #1f2328;
-      --muted: #5b6370;
-      --faint: #8a919c;
-      --line: #e7e9ee;
-      --link: #1a5fb4;
-      --highlight: #fff8e1;
-      --nav-bg: rgba(255, 255, 255, 0.9);
-      --badge-bg: #e8f0fb;
-      --badge-text: #1a4f94;
-      --thumb-border: #e1e4ea;
+      --paper: #f9f7f3;
+      --paper-raised: #fffefb;
+      --ink: #1c1b19;
+      --ink-2: #48443d;
+      --ink-3: #857f74;
+      --rule: #e2ddd3;
+      --rule-strong: #1c1b19;
+      --accent: #23426e;
+      --accent-hover: #142c4e;
+      --accent-tint: #e7ecf3;
+      --highlight: #f1ede4;
+      --shadow: 0 1px 2px rgba(28, 27, 25, .06), 0 8px 24px rgba(28, 27, 25, .08);
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --page: 64rem;
+      --gutter: 2rem;
+      --label: 10.5rem;
+      --measure: 64ch;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #14171c;
-        --text: #e6e8eb;
-        --muted: #a8afba;
-        --faint: #7b8390;
-        --line: #2a2f37;
-        --link: #7fb0f0;
-        --highlight: #2a2618;
-        --nav-bg: rgba(20, 23, 28, 0.9);
-        --badge-bg: #1d2b40;
-        --badge-text: #a9c8f2;
-        --thumb-border: #2f3540;
+        --paper: #15171a;
+        --paper-raised: #1b1e22;
+        --ink: #ebe7df;
+        --ink-2: #c3beb4;
+        --ink-3: #8d887f;
+        --rule: #2c3036;
+        --rule-strong: #ebe7df;
+        --accent: #9fbbe3;
+        --accent-hover: #c4d6f0;
+        --accent-tint: #1f2a3a;
+        --highlight: #1c2026;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #14171c;
-      --text: #e6e8eb;
-      --muted: #a8afba;
-      --faint: #7b8390;
-      --line: #2a2f37;
-      --link: #7fb0f0;
-      --highlight: #2a2618;
-      --nav-bg: rgba(20, 23, 28, 0.9);
-      --badge-bg: #1d2b40;
-      --badge-text: #a9c8f2;
-      --thumb-border: #2f3540;
+      --paper: #15171a;
+      --paper-raised: #1b1e22;
+      --ink: #ebe7df;
+      --ink-2: #c3beb4;
+      --ink-3: #8d887f;
+      --rule: #2c3036;
+      --rule-strong: #ebe7df;
+      --accent: #9fbbe3;
+      --accent-hover: #c4d6f0;
+      --accent-tint: #1f2a3a;
+      --highlight: #1c2026;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 400 16px/1.6 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--serif); font-size: 1.15rem; line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 2px; }
-    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+    .meta { font-family: var(--sans); font-size: .8125rem; color: var(--ink-3); letter-spacing: .01em; }
 
-    /* ---------- Navigation ---------- */
+    /* ---------- Header ---------- */
     .nav {
       position: sticky; top: 0; z-index: 20;
-      background: var(--nav-bg);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--rule);
     }
-    .nav .container { display: flex; align-items: center; gap: 16px; height: 54px; }
-    .nav .home { font-weight: 700; color: var(--text); white-space: nowrap; margin-right: auto; }
-    .nav .home:hover { text-decoration: none; color: var(--link); }
-    .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
+    .nav .home { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); margin-right: auto; white-space: nowrap; }
+    .nav .home:hover { text-decoration: none; color: var(--accent); }
+    .nav-links { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; font-family: var(--sans); font-size: .875rem; }
     .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a {
-      color: var(--muted); font-size: 14.5px; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--text); background: var(--line); text-decoration: none; }
-    .nav-links a.active { color: var(--link); background: var(--badge-bg); }
+    .nav-links a { color: var(--ink-2); padding: .35rem .6rem; border-radius: 4px; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .nav-links a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
     .icon-btn {
-      flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
-      background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center;
+      flex: none; width: 2.1rem; height: 2.1rem; border-radius: 6px; border: 1px solid var(--rule);
+      background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center;
     }
-    .icon-btn:hover { color: var(--text); }
+    .icon-btn:hover { color: var(--ink); border-color: var(--ink-3); }
 
-    /* ---------- Header / intro ---------- */
-    .intro { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; padding: 48px 0 16px; }
-    .intro h1 { font-size: 34px; font-weight: 400; margin: 0 0 4px; letter-spacing: -0.01em; text-align: center; }
-    .intro .sub { text-align: center; color: var(--muted); margin: 0 0 20px; }
-    .intro p { margin: 0 0 14px; }
-    .profile { order: -1; width: 200px; height: 200px; border-radius: 8px; object-fit: cover; display: block; border: 1px solid var(--thumb-border); }
-    .links { text-align: center; margin-top: 18px; font-size: 15.5px; }
-    .links a { white-space: nowrap; }
-    .links .sep { color: var(--faint); margin: 0 8px; }
+    /* ---------- Title page ---------- */
+    .hero {
+      display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: start;
+      padding: 4.5rem 0 3rem;
+    }
+    .plate { margin: 0; }
+    .plate img {
+      display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px;
+      background: var(--paper-raised); padding: .5rem; box-shadow: var(--shadow);
+    }
+    .plate figcaption { margin-top: .75rem; text-align: center; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 500; letter-spacing: -.022em; line-height: 1.02;
+      font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.1rem); margin: 0 0 .9rem;
+    }
+    .hero .role { font-size: 1.3rem; font-weight: 500; margin: 0; }
+    .hero .affil { margin: .15rem 0 0; color: var(--ink-2); font-size: 1.02rem; }
+    .hero .statement { margin-top: 1.75rem; max-width: var(--measure); }
+    .hero .statement p { margin: 0 0 1rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .9rem; }
+    .links a { color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+    .links a:hover { color: var(--accent); }
+    .links svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
 
-    /* ---------- Sections ---------- */
-    section { padding-top: 28px; scroll-margin-top: 64px; }
-    h2 { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
-    .section-note { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+    /* ---------- Folio sections: label in the margin, body to the right ---------- */
+    .folio {
+      display: grid; grid-template-columns: var(--label) 1fr; gap: 0 3rem;
+      border-top: 1px solid var(--rule-strong); padding: 2.25rem 0 2.75rem;
+      scroll-margin-top: 4rem;
+    }
+    .folio > h2 {
+      margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; letter-spacing: -.006em; line-height: 1.3;
+    }
+    .folio > h2 .note { display: block; margin-top: .4rem; font-weight: 400; }
+    .folio__body { min-width: 0; }
 
-    /* News */
-    .news { list-style: none; margin: 0; padding: 0; }
-    .news li { display: grid; grid-template-columns: 90px 1fr; gap: 14px; padding: 5px 0; }
-    .news .date { color: var(--faint); font-variant-numeric: tabular-nums; }
+    /* Ledger rows (news, experience, education, awards) */
+    .ledger { list-style: none; margin: 0; padding: 0; }
+    .ledger > li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding: .65rem 0; border-bottom: 1px solid var(--rule); }
+    .ledger > li:first-child { padding-top: 0; }
+    .ledger > li:last-child { border-bottom: 0; }
+    .ledger .when { font-family: var(--sans); font-size: .8125rem; color: var(--ink-3); padding-top: .3rem; font-variant-numeric: tabular-nums; }
+    .ledger .what { font-weight: 500; }
+    .ledger .where { color: var(--ink-2); font-style: italic; }
+    .ledger ul { margin: .35rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 1.02rem; }
+    .ledger ul li { margin: .15rem 0; }
 
     /* Publications */
-    .pub {
-      display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: start;
-      padding: 16px 14px; border-radius: 10px; margin: 0 -14px;
-    }
-    .pub.featured { background: var(--highlight); }
+    .pub { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+    .pub:first-of-type { padding-top: 0; }
+    .pub:last-child { border-bottom: 0; }
     .pub img, .pub video {
-      width: 180px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px;
-      border: 1px solid var(--thumb-border); display: block;
+      display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px;
+      border: 1px solid var(--rule); background: var(--paper-raised);
     }
-    .pub .title { font-weight: 700; font-size: 16.5px; line-height: 1.4; color: var(--link); }
-    .pub .authors { margin: 4px 0 2px; font-size: 15px; }
-    .pub .authors strong { font-weight: 700; }
-    .pub .venue { font-style: italic; color: var(--muted); font-size: 15px; }
-    .pub .actions { margin-top: 6px; font-size: 14.5px; }
-    .pub .actions a + a::before, .pub .actions span + a::before { content: "/"; color: var(--faint); margin: 0 7px; }
-    .badge {
-      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
-      padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--badge-text);
-      vertical-align: 1px; margin-right: 4px;
-    }
-    .pub .summary { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+    .pub .title { display: block; font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -.004em; }
+    .pub .authors { margin: .4rem 0 .25rem; font-size: 1.02rem; color: var(--ink-2); }
+    .pub .authors strong { color: var(--ink); font-weight: 600; }
+    .pub .venue { font-family: var(--sans); font-size: .8125rem; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; }
+    .pub .status { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+    .pub .venue a { font-weight: 500; }
+    .pub .summary { margin: .6rem 0 0; font-size: 1.02rem; color: var(--ink-2); max-width: var(--measure); }
+    .pub.featured .title::after { content: "Selected"; margin-left: .55rem; vertical-align: .18em; font-family: var(--sans); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: .12rem .45rem; border-radius: 3px; }
 
-    /* Experience / education rows */
-    .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .row:last-child { border-bottom: 0; }
-    .row .what { font-weight: 700; }
-    .row .where { color: var(--muted); }
-    .row .when { color: var(--faint); font-size: 14.5px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-    .row ul { grid-column: 1 / -1; margin: 4px 0 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
-    .row li { margin: 2px 0; }
-
-    details.more { margin-top: 4px; }
-    details.more summary {
-      cursor: pointer; color: var(--link); font-size: 15px; padding: 8px 0; list-style: none;
-    }
+    details.more { margin-top: .25rem; }
+    details.more summary { cursor: pointer; list-style: none; font-family: var(--sans); font-size: .875rem; color: var(--accent); padding: .75rem 0 .25rem; }
     details.more summary::-webkit-details-marker { display: none; }
-    details.more summary::before { content: "▸ "; }
-    details.more[open] summary::before { content: "▾ "; }
+    details.more summary::after { content: " →"; }
+    details.more[open] summary::after { content: " ↑"; }
+    details.more[open] summary { margin-bottom: .65rem; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-    .simple { list-style: none; margin: 0; padding: 0; }
-    .simple li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-    .simple li:last-child { border-bottom: 0; }
-    .simple .yr { color: var(--faint); flex: none; font-variant-numeric: tabular-nums; }
+    .skills p { margin: 0 0 .5rem; }
+    .skills .k { font-family: var(--sans); font-size: .8125rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-right: .5rem; }
 
-    .skills p { margin: 0 0 8px; font-size: 15.5px; }
-    .skills b { font-weight: 700; }
-
-    footer { margin: 56px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--rule-strong); padding: 1.5rem 0 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
     .to-top {
-      position: fixed; right: 20px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%;
-      background: var(--bg); border: 1px solid var(--line); color: var(--muted);
-      display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none;
-      transition: opacity .2s; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+      background: var(--paper-raised); border: 1px solid var(--rule); color: var(--ink-2); box-shadow: var(--shadow);
+      display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s;
     }
     .to-top.show { opacity: 1; pointer-events: auto; }
-    .to-top:hover { color: var(--text); }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 720px) {
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 11rem 1fr; gap: 2rem; padding-top: 3rem; }
+      .folio { grid-template-columns: 1fr; gap: 1.1rem 0; }
+      .folio > h2 .note { display: inline; margin-left: .6rem; }
+    }
+    @media (max-width: 640px) {
+      :root { --gutter: 1rem; }
+      body { font-size: 1.08rem; }
       .nav .home { display: none; }
       .nav-links { flex: 1; }
-      .intro { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
-      .profile { width: 150px; height: 150px; margin: 0 auto; grid-row: 1; }
-      .intro h1 { font-size: 28px; }
-      .pub { grid-template-columns: 1fr; gap: 12px; }
-      .pub img, .pub video { width: 100%; max-width: 360px; }
-      .two-col { grid-template-columns: 1fr; }
-      .row { grid-template-columns: 1fr; }
-      .row .when { text-align: left; }
-    }
-    @media (max-width: 480px) {
-      .container { padding: 0 16px; }
-      .news li { grid-template-columns: 1fr; gap: 0; }
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
+      .plate { max-width: 11rem; }
+      .pub { grid-template-columns: 1fr; gap: .9rem; }
+      .pub img, .pub video { max-width: 22rem; }
+      .ledger > li { grid-template-columns: 1fr; gap: .1rem; }
+      .ledger .when { padding-top: 0; }
+      .folio > h2 .note { display: block; margin-left: 0; }
     }
     @media print {
       .nav, .to-top { display: none; }
-      section { padding-top: 16px; }
+      body { background: #fff; }
     }
   </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Sections">
-  <div class="container">
+  <div class="wrap">
     <a class="home" href="#top">Richmond Sin</a>
     <div class="nav-links">
       <a href="#about">About</a>
@@ -206,201 +220,236 @@
       <a href="#awards">Awards</a>
     </div>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
   </div>
 </nav>
 
-<main class="container" id="top">
+<main class="wrap" id="top">
 
   <!-- ===== About ===== -->
-  <section id="about" class="intro" style="padding-top:48px">
+  <header id="about" class="hero">
+    <figure class="plate">
+      <img src="images/profile.jpg" alt="Photo of Richmond Sin">
+    </figure>
     <div>
       <h1>Richmond Sin Jing Xuan</h1>
-      <p class="sub">PhD Candidate in AI Research</p>
-      <p>I'm a PhD candidate in AI at <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, supported by the AISG PhD Fellowship. I'm grateful to be supervised by <a href="https://soujanyaporia.github.io/" target="_blank" rel="noopener">Prof. Soujanya Poria</a>.</p>
-      <p>My research focuses on building AI systems that reason and act effectively. My interests include reasoning and efficiency in large language models, AI agents, embodied AI, and interpretability.</p>
-      <p>Before my PhD, I completed a BSc (Hons) in Data Science and Analytics at the <a href="https://nus.edu.sg/" target="_blank" rel="noopener">National University of Singapore</a>, where I did research at the NUS Deep Learning Lab and WING.NUS.</p>
+      <p class="role">PhD Candidate in AI Research</p>
+      <p class="affil">Nanyang Technological University (NTU) · AISG PhD Fellow</p>
+      <div class="statement">
+        <p>I'm a PhD candidate in AI at <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, supported by the AISG PhD Fellowship. I'm grateful to be supervised by <a href="https://soujanyaporia.github.io/" target="_blank" rel="noopener">Prof. Soujanya Poria</a>.</p>
+        <p>My research focuses on building AI systems that reason and act effectively. My interests include reasoning and efficiency in large language models, AI agents, embodied AI, and interpretability.</p>
+        <p>Before my PhD, I completed a BSc (Hons) in Data Science and Analytics at the <a href="https://nus.edu.sg/" target="_blank" rel="noopener">National University of Singapore</a>, where I did research at the NUS Deep Learning Lab and WING.NUS.</p>
+      </div>
       <div class="links">
-        <a href="mailto:richmondsin.rs@gmail.com">Email</a><span class="sep">/</span>
-        <a href="https://www.linkedin.com/in/richmondsin/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">/</span>
-        <a href="https://scholar.google.com/citations?user=dfGEfPEAAAAJ" target="_blank" rel="noopener">Google Scholar</a><span class="sep">/</span>
-        <a href="https://github.com/richmondsin" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:richmondsin.rs@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a>
+        <a href="https://scholar.google.com/citations?user=dfGEfPEAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.9L5 16.5C6.8 19.2 9.2 21 12 21s5.2-1.8 7-4.5l-.82-3.6L12 16.27 5.82 12.9z"/></svg>Google Scholar</a>
+        <a href="https://www.linkedin.com/in/richmondsin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+        <a href="https://github.com/richmondsin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a>
       </div>
     </div>
-    <img class="profile" src="images/profile.jpg" alt="Photo of Richmond Sin">
-  </section>
+  </header>
 
   <!-- ===== News ===== -->
-  <section id="news">
+  <section id="news" class="folio">
     <h2>News</h2>
-    <ul class="news">
-      <li><span class="date">Nov 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs</a>, in review at CVPR 2027.</span></li>
-      <li><span class="date">May 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">Post-Reasoning</a>, in review at ICLR 2027.</span></li>
-      <li><span class="date">2026</span><span>Started my PhD at NTU with the AISG PhD Fellowship.</span></li>
-      <li><span class="date">2025</span><span>Graduated from NUS with a BSc (Hons) in Data Science and Analytics.</span></li>
-    </ul>
+    <div class="folio__body">
+      <ul class="ledger">
+        <li><span class="when">Nov 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs</a>, in review at CVPR 2027.</span></li>
+        <li><span class="when">May 2026</span><span>New preprint: <a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">Post-Reasoning</a>, in review at ICLR 2027.</span></li>
+        <li><span class="when">2026</span><span>Started my PhD at NTU with the AISG PhD Fellowship.</span></li>
+        <li><span class="when">2025</span><span>Graduated from NUS with a BSc (Hons) in Data Science and Analytics.</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ===== Publications ===== -->
-  <section id="publications">
-    <h2>Publications</h2>
-    <p class="section-note">* Equal contribution. Highlighted papers are representative of my current research.</p>
+  <section id="publications" class="folio">
+    <h2>Publications<span class="note meta">* Equal contribution</span></h2>
+    <div class="folio__body">
 
-    <div class="pub featured">
-      <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</a>
-        <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Peilin Feng*, Wenbin Wang, Soujanya Poria</div>
-        <div class="venue"><span class="badge">In review · CVPR 2027</span> arXiv, 2026</div>
-        <div class="actions"><a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2611.32884" target="_blank" rel="noopener">PDF</a></div>
-        <p class="summary">Agents on long tasks often commit to an answer before they have enough evidence. RLVB uses the exact posterior from the simulator to reward gathering more evidence while several answers remain possible, and committing once the evidence is sufficient. It needs no judge, critic or reward model. We also introduce Pro-Worlds, a benchmark of visual puzzles.</p>
-      </div>
-    </div>
+      <article class="pub featured">
+        <a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></a>
+        <div>
+          <a class="title" href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</a>
+          <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Peilin Feng*, Wenbin Wang, Soujanya Poria</div>
+          <div class="venue"><span class="status">In review · CVPR 2027</span><span>arXiv 2026</span><a href="https://arxiv.org/abs/2611.32884" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2611.32884" target="_blank" rel="noopener">PDF</a></div>
+          <p class="summary">Agents on long tasks often commit to an answer before they have enough evidence. RLVB uses the exact posterior from the simulator to reward gathering more evidence while several answers remain possible, and committing once the evidence is sufficient. It needs no judge, critic or reward model. We also introduce Pro-Worlds, a benchmark of visual puzzles.</p>
+        </div>
+      </article>
 
-    <div class="pub featured">
-      <a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener"><img src="images/post-reasoning.jpg" alt="Meta-analysis of Post-Reasoning improvements across benchmarks" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">Post-Reasoning: Improving the Performance of Non-Thinking Models at Negligible Cost</a>
-        <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Rishabh Bhardwaj*, Soujanya Poria</div>
-        <div class="venue"><span class="badge">In review · ICLR 2027</span> arXiv, 2026</div>
-        <div class="actions"><a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2605.06165" target="_blank" rel="noopener">PDF</a></div>
-        <p class="summary">Instruction-tuned models answer first and then justify, so no reasoning tokens come before the answer. This improves performance in 84.62% of 117 model–benchmark settings, and supervised post-reason tuning raises that to 91.11%.</p>
-      </div>
-    </div>
+      <article class="pub featured">
+        <a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener"><img src="images/post-reasoning.jpg" alt="Meta-analysis of Post-Reasoning improvements across benchmarks" loading="lazy"></a>
+        <div>
+          <a class="title" href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">Post-Reasoning: Improving the Performance of Non-Thinking Models at Negligible Cost</a>
+          <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Rishabh Bhardwaj*, Soujanya Poria</div>
+          <div class="venue"><span class="status">In review · ICLR 2027</span><span>arXiv 2026</span><a href="https://arxiv.org/abs/2605.06165" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2605.06165" target="_blank" rel="noopener">PDF</a></div>
+          <p class="summary">Instruction-tuned models answer first and then justify, so no reasoning tokens come before the answer. This improves performance in 84.62% of 117 model–benchmark settings, and supervised post-reason tuning raises that to 91.11%.</p>
+        </div>
+      </article>
 
-    <div class="pub">
-      <a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener"><img src="images/sae-multilingual.jpg" alt="Cross-linguistic embedding similarity between English and nine languages across layers" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">Uncovering Cross-Linguistic Disparities in LLMs using Sparse Autoencoders</a>
-        <div class="authors"><strong>Richmond Sin Jing Xuan</strong>, Jalil Huseynov, Yang Zhang</div>
-        <div class="venue"><span class="badge">Preprint</span> arXiv, 2025</div>
-        <div class="actions"><a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2507.18918" target="_blank" rel="noopener">PDF</a></div>
-      </div>
-    </div>
+      <article class="pub">
+        <a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener"><img src="images/sae-multilingual.jpg" alt="Cross-linguistic embedding similarity between English and nine languages across layers" loading="lazy"></a>
+        <div>
+          <a class="title" href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">Uncovering Cross-Linguistic Disparities in LLMs using Sparse Autoencoders</a>
+          <div class="authors"><strong>Richmond Sin Jing Xuan</strong>, Jalil Huseynov, Yang Zhang</div>
+          <div class="venue"><span class="status">Preprint</span><span>arXiv 2025</span><a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2507.18918" target="_blank" rel="noopener">PDF</a></div>
+        </div>
+      </article>
 
-    <div class="pub">
-      <a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener"><img src="images/wound-healing.jpg" alt="Overall architecture of the wound healing prediction method" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">Machine Learning for Prognostication: Harnessing Chronic Wound Registry Data for Predicting Wound Healing Outcomes</a>
-        <div class="authors"><strong>Richmond J. X. Sin</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
-        <div class="venue"><span class="badge">RAAI 2024</span> International Conference on Robotics, Automation, and Artificial Intelligence</div>
-        <div class="actions"><a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">IEEE Xplore</a></div>
-        <p class="summary">A gradient boosting model that uses data from a patient's first visit to predict whether a chronic wound heals within 1, 3, or 6 months (AUC 0.80, 0.74, 0.70). Work done at A*STAR.</p>
-      </div>
+      <article class="pub">
+        <a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener"><img src="images/wound-healing.jpg" alt="Overall architecture of the wound healing prediction method" loading="lazy"></a>
+        <div>
+          <a class="title" href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">Machine Learning for Prognostication: Harnessing Chronic Wound Registry Data for Predicting Wound Healing Outcomes</a>
+          <div class="authors"><strong>Richmond J. X. Sin</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
+          <div class="venue"><span class="status">RAAI 2024</span><span>International Conference on Robotics, Automation, and Artificial Intelligence</span><a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">IEEE Xplore</a></div>
+          <p class="summary">A gradient boosting model that uses data from a patient's first visit to predict whether a chronic wound heals within 1, 3, or 6 months (AUC 0.80, 0.74, 0.70). Work done at A*STAR.</p>
+        </div>
+      </article>
+
     </div>
   </section>
 
   <!-- ===== Experience ===== -->
-  <section id="experience">
+  <section id="experience" class="folio">
     <h2>Experience</h2>
-
-    <div class="row">
-      <div><div class="what">Data Scientist</div><div class="where">United Overseas Bank</div></div>
-      <div class="when">Jul 2025 – Jan 2026</div>
-      <ul>
-        <li>AI Data Analytics (AIDA) Centre of Excellence Programme, 2025 intake.</li>
-        <li>Automated recurring data processing and reporting pipelines to improve turnaround time.</li>
-        <li>Analysed banking data to generate actionable insights for internal stakeholders.</li>
+    <div class="folio__body">
+      <ul class="ledger">
+        <li>
+          <span class="when">2025 – 2026</span>
+          <div>
+            <div class="what">Data Scientist</div>
+            <div class="where">United Overseas Bank</div>
+            <ul>
+              <li>AI Data Analytics (AIDA) Centre of Excellence Programme, 2025 intake.</li>
+              <li>Automated recurring data processing and reporting pipelines to improve turnaround time.</li>
+              <li>Analysed banking data to generate actionable insights for internal stakeholders.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="when">2024 – 2025</span>
+          <div>
+            <div class="what">Undergraduate Researcher</div>
+            <div class="where">NUS Deep Learning Lab · advised by Prof. Kenji Kawaguchi</div>
+            <ul>
+              <li>Studied the inner workings of LLMs to understand and improve their reasoning.</li>
+              <li>Evaluated explainability techniques for LLM behaviour and reasoning capabilities.</li>
+            </ul>
+          </div>
+        </li>
       </ul>
-    </div>
-    <div class="row">
-      <div><div class="what">Undergraduate Researcher</div><div class="where">NUS Deep Learning Lab · advised by Prof. Kenji Kawaguchi</div></div>
-      <div class="when">Aug 2024 – May 2025</div>
-      <ul>
-        <li>Studied the inner workings of LLMs to understand and improve their reasoning.</li>
-        <li>Evaluated explainability techniques for LLM behaviour and reasoning capabilities.</li>
-      </ul>
-    </div>
 
-    <details class="more">
-      <summary>Show earlier experience (5 more)</summary>
-      <div class="row">
-        <div><div class="what">Teaching Assistant</div><div class="where">National University of Singapore</div></div>
-        <div class="when">Aug 2023 – Dec 2024</div>
-        <ul>
-          <li>DSA3101: Data Science in Practice (AY24/25 Sem 1).</li>
-          <li>CS2040: Data Structures and Algorithms (AY23/24 Sem 1, AY24/25 Sem 1).</li>
+      <details class="more">
+        <summary>Show earlier experience (5 more)</summary>
+        <ul class="ledger">
+          <li>
+            <span class="when">2023 – 2024</span>
+            <div>
+              <div class="what">Teaching Assistant</div>
+              <div class="where">National University of Singapore</div>
+              <ul>
+                <li>DSA3101: Data Science in Practice (AY24/25 Sem 1).</li>
+                <li>CS2040: Data Structures and Algorithms (AY23/24 Sem 1, AY24/25 Sem 1).</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">2024</span>
+            <div>
+              <div class="what">AI Engineer Intern</div>
+              <div class="where">Synapxe</div>
+              <ul>
+                <li>Implemented a Retrieval-Augmented Generation (RAG) system on Microsoft Azure.</li>
+                <li>Developed NLP solutions for healthcare applications; evaluated and improved models for efficiency and performance.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023 – 2024</span>
+            <div>
+              <div class="what">Data Science Intern</div>
+              <div class="where">IBM</div>
+              <ul>
+                <li>Built an end-to-end ML pipeline on IBM Cloud and used watsonx to extract insights from text data.</li>
+                <li>Improved ML algorithms for enterprise-scale problems.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023 – 2024</span>
+            <div>
+              <div class="what">Undergraduate Researcher</div>
+              <div class="where">WING.NUS Lab · Prof. Min-Yen Kan (CS6101)</div>
+              <ul>
+                <li>Developed the “Chain of Action” algorithm to improve the code-solving capabilities of coding agents.</li>
+                <li>Won Gold at the 23rd NUS School of Computing Term Project Showcase (STePS).</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023 – 2024</span>
+            <div>
+              <div class="what">Machine Learning Intern</div>
+              <div class="where">Agency for Science, Technology and Research (A*STAR)</div>
+              <ul>
+                <li>Built predictive models to forecast clinical outcomes for wound healing; published at RAAI 2024.</li>
+              </ul>
+            </div>
+          </li>
         </ul>
-      </div>
-      <div class="row">
-        <div><div class="what">AI Engineer Intern</div><div class="where">Synapxe</div></div>
-        <div class="when">Jul 2024 – Sep 2024</div>
-        <ul>
-          <li>Implemented a Retrieval-Augmented Generation (RAG) system on Microsoft Azure.</li>
-          <li>Developed NLP solutions for healthcare applications; evaluated and improved models for efficiency and performance.</li>
-        </ul>
-      </div>
-      <div class="row">
-        <div><div class="what">Data Science Intern</div><div class="where">IBM</div></div>
-        <div class="when">Aug 2023 – Jan 2024</div>
-        <ul>
-          <li>Built an end-to-end ML pipeline on IBM Cloud and used watsonx to extract insights from text data.</li>
-          <li>Improved ML algorithms for enterprise-scale problems.</li>
-        </ul>
-      </div>
-      <div class="row">
-        <div><div class="what">Undergraduate Researcher</div><div class="where">WING.NUS Lab · Prof. Min-Yen Kan (CS6101)</div></div>
-        <div class="when">Aug 2023 – Jan 2024</div>
-        <ul>
-          <li>Developed the “Chain of Action” algorithm to improve the code-solving capabilities of coding agents.</li>
-          <li>Won Gold at the 23rd NUS School of Computing Term Project Showcase (STePS).</li>
-        </ul>
-      </div>
-      <div class="row">
-        <div><div class="what">Machine Learning Intern</div><div class="where">Agency for Science, Technology and Research (A*STAR)</div></div>
-        <div class="when">May 2023 – Jan 2024</div>
-        <ul>
-          <li>Built predictive models to forecast clinical outcomes for wound healing; published at RAAI 2024.</li>
-        </ul>
-      </div>
-    </details>
+      </details>
+    </div>
   </section>
 
   <!-- ===== Education ===== -->
-  <section id="education">
+  <section id="education" class="folio">
     <h2>Education</h2>
-    <div class="row">
-      <div><div class="what">Ph.D. in Electrical and Electronic Engineering (AI Research)</div><div class="where">Nanyang Technological University (NTU)</div></div>
-      <div class="when">2026 – Present</div>
-    </div>
-    <div class="row">
-      <div><div class="what">B.Sc. (Honours) in Data Science and Analytics</div><div class="where">National University of Singapore (NUS)</div></div>
-      <div class="when">2021 – 2025</div>
+    <div class="folio__body">
+      <ul class="ledger">
+        <li><span class="when">2026 – Present</span><div><div class="what">Ph.D. in Electrical and Electronic Engineering (AI Research)</div><div class="where">Nanyang Technological University (NTU)</div></div></li>
+        <li><span class="when">2021 – 2025</span><div><div class="what">B.Sc. (Honours) in Data Science and Analytics</div><div class="where">National University of Singapore (NUS)</div></div></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== Awards & Leadership ===== -->
-  <section id="awards">
-    <div class="two-col">
-      <div>
-        <h2>Awards</h2>
-        <ul class="simple">
-          <li><span>AISG PhD Fellowship</span><span class="yr">2026</span></li>
-          <li><span>Gold Award, 23rd NUS SoC Term Project Showcase</span><span class="yr">2023</span></li>
-          <li><span>NUS Community Impact (Mid-Term) Scholarship</span><span class="yr">2023</span></li>
-          <li><span>NUS Student Life Award for Leadership Excellence (Distinction)</span><span class="yr">2022</span></li>
-          <li><span>National Young Leaders Award (Merit)</span><span class="yr">2019</span></li>
-          <li><span>Valedictorian, Anderson Junior College</span><span class="yr">2018</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Leadership</h2>
-        <ul class="simple">
-          <li><span>President, 42nd NUS Science Club Management Committee</span><span class="yr">2021–22</span></li>
-          <li><span>President, 34th Anderson Junior College Students' Council</span><span class="yr">2017–18</span></li>
-        </ul>
-        <h2 style="margin-top:28px">Skills</h2>
-        <div class="skills">
-          <p><b>Research:</b> LLMs, multi-agent systems, multilingual and efficient reasoning, mechanistic interpretability, AI alignment, NLP</p>
-          <p><b>ML:</b> deep learning, classification and regression</p>
-          <p><b>Tools:</b> PyTorch, Microsoft Azure, IBM Cloud, IBM watsonx</p>
-        </div>
-      </div>
+  <!-- ===== Awards ===== -->
+  <section id="awards" class="folio">
+    <h2>Awards</h2>
+    <div class="folio__body">
+      <ul class="ledger">
+        <li><span class="when">2026</span><span>AISG PhD Fellowship</span></li>
+        <li><span class="when">2023</span><span>Gold Award, 23rd NUS School of Computing Term Project Showcase</span></li>
+        <li><span class="when">2023</span><span>NUS Community Impact (Mid-Term) Scholarship</span></li>
+        <li><span class="when">2022</span><span>NUS Student Life Award for Leadership Excellence (Distinction)</span></li>
+        <li><span class="when">2019</span><span>National Young Leaders Award (Merit)</span></li>
+        <li><span class="when">2018</span><span>Valedictorian, Anderson Junior College</span></li>
+      </ul>
     </div>
   </section>
 
-  <footer>
+  <!-- ===== Leadership ===== -->
+  <section id="leadership" class="folio">
+    <h2>Leadership</h2>
+    <div class="folio__body">
+      <ul class="ledger">
+        <li><span class="when">2021 – 2022</span><span>President, 42nd NUS Science Club Management Committee</span></li>
+        <li><span class="when">2017 – 2018</span><span>President, 34th Anderson Junior College Students' Council</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills" class="folio">
+    <h2>Skills</h2>
+    <div class="folio__body skills">
+      <p><span class="k">Research</span>LLMs, multi-agent systems, multilingual and efficient reasoning, mechanistic interpretability, AI alignment, NLP</p>
+      <p><span class="k">ML</span>Deep learning, classification and regression</p>
+      <p><span class="k">Tools</span>PyTorch, Microsoft Azure, IBM Cloud, IBM watsonx</p>
+    </div>
+  </section>
+
+  <footer class="meta">
     <span>© <span id="yr">2026</span> Richmond Sin Jing Xuan</span>
     <span>Last updated December 2026</span>
   </footer>
@@ -433,7 +482,7 @@
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
       var active = links[idx];
-      if (active && active.scrollIntoView && window.innerWidth <= 720) {
+      if (active && window.innerWidth <= 640) {
         var bar = active.parentNode, l = active.offsetLeft, r = l + active.offsetWidth;
         if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16;
       }
