@@ -35,7 +35,7 @@ Check desktop, phone (375px) and dark mode before pushing.
   Do **not** use `aspect-ratio` + `min-height` here — it forced the cover wider than the screen on phones.
 - Only the name (`<h1>`) and a short gold rule sit on the cover. No subtitle (the bio already says PhD/NTU).
 - The name is centred vertically in the open sky and must never overlap the mountains, at any width.
-  Its top padding is tuned per range (desktop `max(2.6rem, calc(7.32vw - 1.65rem))`, tablets `calc(4.08vw + 2rem)`, phones `4.3rem`).
+  Its top padding is tuned per range (desktop `max(2.6rem, calc(7.32vw - 1.65rem))`, tablets `calc(4.08vw + 2rem)`, phones `5.3rem`; phone name size `min(2.05rem, 9.4vw)` so it fits at 320px).
   If you change the cover photo, its framing (`background-position`), the cover height or the name size, re-verify at widths
   320, 375, 430, 660, 768, 1024, 1150, 1300, 1440, 1920 and 2560: map the photo's skyline into the cover box and check the
   gap between the name/rule and the peaks (it was ≥38px everywhere) and that `document.documentElement.scrollWidth` equals the viewport width.
