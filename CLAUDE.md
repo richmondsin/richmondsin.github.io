@@ -10,7 +10,8 @@ site within about a minute. There is no build step.
 - `index.html` — the whole site: markup, inline CSS (top of file) and a small inline script (bottom).
   Sections are marked with `<!-- ===== Name ===== -->` comments.
 - `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `profile.jpg` (portrait),
-  paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.jpg`, `sae-multilingual.jpg`, `wound-healing.jpg`).
+  paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.mp4` + `.webp` poster, `sae-multilingual.jpg`, `wound-healing.jpg`).
+  `post-reasoning.mp4` is the cover animation from the Post-Reasoning repo (`assets/post_reasoning_cover.gif`, rendered as MP4); its poster is the title card.
 - `README.md` — short how-to for the owner.
 
 Preview locally: `python3 -m http.server 8124` in this folder, then open http://127.0.0.1:8124.
