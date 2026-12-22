@@ -24,6 +24,8 @@
       --accent: #23426e;
       --accent-hover: #142c4e;
       --accent-tint: #e7ecf3;
+      --title: #85531f;
+      --name: #1c1b19;
       --highlight: #f1ede4;
       --shadow: 0 1px 2px rgba(28, 27, 25, .06), 0 8px 24px rgba(28, 27, 25, .08);
       --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -46,6 +48,8 @@
         --accent: #9fbbe3;
         --accent-hover: #c4d6f0;
         --accent-tint: #1f2a3a;
+        --title: #f0be8c;
+        --name: #ffffff;
         --highlight: #1c2026;
         --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
       }
@@ -61,6 +65,8 @@
       --accent: #9fbbe3;
       --accent-hover: #c4d6f0;
       --accent-tint: #1f2a3a;
+      --title: #f0be8c;
+      --name: #ffffff;
       --highlight: #1c2026;
       --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
     }
@@ -180,9 +186,9 @@
       display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px;
       border: 1px solid var(--rule); background: var(--paper-raised);
     }
-    .pub .title { margin: 0; color: var(--ink); font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -.004em; }
+    .pub .title { margin: 0; color: var(--title); font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -.004em; }
     .pub .authors { margin: .4rem 0 .25rem; font-size: 1.02rem; color: var(--ink-2); }
-    .pub .authors strong { color: var(--ink); font-weight: 600; }
+    .pub .authors strong { color: var(--name); font-weight: 600; }
     .pub .venue { font-family: var(--sans); font-size: .8125rem; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; }
     .pub .status { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
     .pub .venue a { font-weight: 500; }
