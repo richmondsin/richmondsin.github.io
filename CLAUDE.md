@@ -23,17 +23,20 @@ Check desktop, phone (375px) and dark mode before pushing.
   section titles in a left margin column ("folio" layout), thin rules between sections.
 - Fonts (Google Fonts): **Cormorant Garamond 500** for the name on the cover; **Newsreader** for body text,
   section titles and paper titles; **Instrument Sans** for small labels, dates, links and tags.
+- Paper covers show a still poster. They play on hover, and on touch screens only the cover in view plays.
 - Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`.
 - Dark mode: tokens redefined under `prefers-color-scheme: dark` and `[data-theme="dark"]`; a toggle in the nav stores the choice in localStorage.
 
 ## Cover (top of page)
 
-- Photo: the owner's twilight Alps shot. **Original:** `/Users/richmondsin/Desktop/Travels/Photos/Chamonix Ski Trip/Edited (176 of 555).jpeg` (6000×4000).
-  All three cover files use the crop box `(0, 330, 6000, 3330)` of that original, resized to:
+- Photo: the owner's twilight Alps shot. **Use the copies in `images/`; the owner does not plan to change the photo.**
   `cover.jpg` 3200×1600 (default), `cover-sm.jpg` 1600×800 (phones ≤640px), `cover-xl.jpg` 4800×2400 (≥1261px on 2× screens).
-  Always regenerate from the original, never from the web copies (they were blurry when made from a 2000px copy).
+  If another size is ever needed, make it from `cover-xl.jpg`, the largest copy, and never enlarge it. The 6000×4000 original is
+  kept by the owner outside this repo; only a different crop would need it.
 - Shape: `height: max(19.5rem, 33.333vw)` (3:1) on desktop; tablets (641–1260px) and phones have their own rules.
   Do **not** use `aspect-ratio` + `min-height` here — it forced the cover wider than the screen on phones.
+- The photo ends in a clean edge (no fade into the page).
+- `images/social.jpg` (1200×630) is the preview image for shared links: the same photo with the name and gold rule.
 - Only the name (`<h1>`) and a short gold rule sit on the cover. No subtitle (the bio already says PhD/NTU).
 - The name is centred vertically in the open sky and must never overlap the mountains, at any width.
   Its top padding is tuned per range (desktop `max(2.6rem, calc(7.32vw - 1.65rem))`, tablets `calc(4.08vw + 2rem)`, phones `5.3rem`; phone name size `min(2.05rem, 9.4vw)` so it fits at 320px).
@@ -50,7 +53,7 @@ Check desktop, phone (375px) and dark mode before pushing.
 ## Caching
 
 Images that get replaced keep their filename, so their links carry a version tag
-(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`). **Bump the tag whenever you replace a file**,
+(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`, `social.jpg?v=1`, `lazy-agents.webp?v=2`). **Bump the tag whenever you replace a file**,
 or browsers keep showing the old one.
 
 ## Content rules (decided by the owner)
@@ -61,9 +64,12 @@ or browsers keep showing the old one.
   Prof. Soujanya Poria (linked) in DeCLaRe Lab (linked, https://declare-lab.github.io/)." Research interests stay general:
   reasoning and efficiency in LLMs, AI agents, embodied AI, interpretability. NUS is plain text (no link).
 - Publications are grouped **by year** (2026, 2025, 2024), each with grey `#` keyword tags. Not split into selected/preprints.
-- The sparse-autoencoder paper (arXiv 2507.18918) stays listed as a plain preprint — no summary, and don't feature or describe it elsewhere.
+- The sparse-autoencoder paper (arXiv 2507.18918) is labelled "Preprint" and has a short summary like the other papers. Its repo and page are `Multilingual-SAE`.
 - The official degree title in Education stays "Ph.D. in Electrical and Electronic Engineering (AI Research)".
-- Awards follow the owner's LinkedIn honours list: five most recent shown, the rest behind "Show more awards".
+- Awards follow the owner's LinkedIn honours list: three most recent shown, the rest behind "Show more awards". Leadership sits in the same section.
+- The name appears once, on the cover. The menu bar has no name.
+- Each paper has one venue label. Paper titles and covers are not links; the links are in the row below the authors.
+- The wound healing paper has no code or data online (confidential) and no PDF link.
 - Keep the writing plain: no em dashes in visible text.
 
 ## Related places (not in this repo)

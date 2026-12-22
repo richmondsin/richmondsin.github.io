@@ -8,6 +8,12 @@
   <meta property="og:title" content="Richmond Sin Jing Xuan">
   <meta property="og:description" content="PhD candidate in AI research · LLM reasoning, agents, interpretability">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://richmondsin.github.io/">
+  <meta property="og:image" content="https://richmondsin.github.io/images/social.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Richmond Sin Jing Xuan, over a photo of the Alps at twilight">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2323426e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'>R</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,9 +98,7 @@
       border-bottom: 1px solid var(--rule);
     }
     .nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
-    .nav .home { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); margin-right: auto; white-space: nowrap; }
-    .nav .home:hover { text-decoration: none; color: var(--accent); }
-    .nav-links { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; font-family: var(--sans); font-size: .875rem; }
+    .nav-links { display: flex; gap: .25rem; margin: 0 auto 0 -.6rem; overflow-x: auto; scrollbar-width: none; font-family: var(--sans); font-size: .875rem; }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { color: var(--ink-2); padding: .35rem .6rem; border-radius: 4px; white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
@@ -114,12 +118,6 @@
         url("images/cover.jpg?v=3") center 54% / cover no-repeat;
       scroll-margin-top: 4rem;
     }
-    /* Fade the photo into the page; extends 2px past the edge so no hairline shows */
-    .cover::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 34%;
-      background: linear-gradient(to bottom, transparent 0%, var(--paper) 88%, var(--paper) 100%);
-      pointer-events: none;
-    }
     .cover__inner { position: relative; z-index: 1; }
     /* Text sits over the centre-right of the photo, where the skyline is lowest */
     .cover__inner { display: flex; justify-content: flex-end; padding: max(2.6rem, calc(7.32vw - 1.65rem)) 11vw 0 0;   /* centres the name in the open sky */ }
@@ -134,7 +132,7 @@
     /* ---------- Title page ---------- */
     .hero {
       display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: center;
-      padding: 2rem 0 3rem;
+      padding: 3.25rem 0 3rem;
     }
     .plate { margin: 0; position: relative; }
     .plate img {
@@ -172,20 +170,20 @@
     .ledger ul { margin: .35rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 1.02rem; }
     .ledger ul li { margin: .15rem 0; }
 
+    .group { margin: 0 0 .85rem; font-family: var(--sans); font-weight: 600; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+    .ledger + .group, .more + .group { margin-top: 1.75rem; }
+
     /* Publications */
-    .pub { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+    .pub { display: grid; grid-template-columns: clamp(12.5rem, 40%, 20rem) minmax(0, 1fr); gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
     .pub:first-of-type { padding-top: 0; }
-    .pubyear { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 1.75rem; }
     .pubyear + .pubyear { border-top: 1px solid var(--rule); padding-top: 1.75rem; margin-top: .25rem; }
-    .pubyear__label { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.01em; }
+    .pubyear__label { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 1rem; }
     .pubyear__list .pub:first-child { padding-top: 0; }
     .pubyear__list .pub:last-child { border-bottom: 0; padding-bottom: 1.75rem; }
     .pub .tags { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .45rem; font-family: var(--sans); font-size: .8rem; color: var(--ink-3); }
     .pub:last-child { border-bottom: 0; }
-    .pub img, .pub video {
-      display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px;
-      border: 1px solid var(--rule); background: var(--paper-raised);
-    }
+    .reel { position: relative; align-self: start; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper-raised); }
+    .reel video { display: block; width: 100%; aspect-ratio: 1280 / 804; object-fit: cover; }
     .pub .title { margin: 0; color: var(--title); font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -.004em; }
     .pub .authors { margin: .4rem 0 .25rem; font-size: 1.02rem; color: var(--ink-2); }
     .pub .authors strong { color: var(--name); font-weight: 600; }
@@ -231,7 +229,6 @@
     @media (max-width: 640px) {
       :root { --gutter: 1rem; }
       body { font-size: 1.08rem; }
-      .nav .home { display: none; }
       .nav-links { flex: 1; }
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; align-items: start; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
@@ -242,9 +239,6 @@
       .cover__inner { justify-content: center; padding: 5.3rem 1rem 0; }
       .cover h1 { font-size: min(2.05rem, 9.4vw); }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
-      .pubyear { grid-template-columns: 1fr; }
-      .pubyear__label { font-size: 1.5rem; margin-bottom: .9rem; }
-      .pub img, .pub video { max-width: 22rem; }
       .ledger > li { grid-template-columns: 1fr; gap: .1rem; }
       .ledger .when { padding-top: 0; }
       .folio > h2 .note { display: block; margin-left: 0; }
@@ -259,7 +253,6 @@
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="home" href="#top">Richmond Sin</a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#news">News</a>
@@ -329,7 +322,7 @@
         <h3 class="pubyear__label">2026</h3>
         <div class="pubyear__list">
       <article class="pub">
-        <div><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></div>
+        <div class="reel"><video src="images/lazy-agents.mp4" poster="images/lazy-agents.webp?v=2" muted loop playsinline preload="none" aria-label="Animated overview of Lazy Agents Answer Against Their Own Beliefs"></video></div>
         <div>
           <h4 class="title">Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</h4>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Peilin Feng*, Wenbin Wang, Soujanya Poria</div>
@@ -339,7 +332,7 @@
         </div>
       </article>
       <article class="pub">
-        <div><video src="images/post-reasoning.mp4" poster="images/post-reasoning.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Post-Reasoning"></video></div>
+        <div class="reel"><video src="images/post-reasoning.mp4" poster="images/post-reasoning.webp" muted loop playsinline preload="none" aria-label="Animated overview of Post-Reasoning"></video></div>
         <div>
           <h4 class="title">Post-Reasoning: Improving the Performance of Non-Thinking Models at Negligible Cost</h4>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>*, Rishabh Bhardwaj*, Soujanya Poria</div>
@@ -355,12 +348,13 @@
         <h3 class="pubyear__label">2025</h3>
         <div class="pubyear__list">
       <article class="pub">
-        <div><video src="images/multilingual-sae.mp4?v=2" poster="images/multilingual-sae.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Multilingual-SAE"></video></div>
+        <div class="reel"><video src="images/multilingual-sae.mp4?v=2" poster="images/multilingual-sae.webp?v=2" muted loop playsinline preload="none" aria-label="Animated overview of Multilingual-SAE"></video></div>
         <div>
           <h4 class="title">Uncovering Cross-Linguistic Disparities in LLMs using Sparse Autoencoders</h4>
           <div class="authors"><strong>Richmond Sin Jing Xuan</strong>, Jalil Huseynov, Yang Zhang</div>
           <div class="venue"><span class="status">Preprint</span><a href="https://arxiv.org/abs/2507.18918" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2507.18918" target="_blank" rel="noopener">PDF</a><a href="https://huggingface.co/papers/2507.18918" target="_blank" rel="noopener">Hugging Face</a><a href="https://richmondsin.github.io/Multilingual-SAE/" target="_blank" rel="noopener">Page</a><a href="https://github.com/richmondsin/Multilingual-SAE" target="_blank" rel="noopener">Code</a></div>
           <div class="tags"><span>#Interpretability</span><span>#Multilinguality</span></div>
+          <p class="summary">Similar embeddings can hide different activations. The features inside Gemma-2-2B respond more weakly in medium-to-low resource languages, and this gap goes hand in hand with lower benchmark accuracy.</p>
         </div>
       </article>
         </div>
@@ -370,7 +364,7 @@
         <h3 class="pubyear__label">2024</h3>
         <div class="pubyear__list">
       <article class="pub">
-        <div><video src="images/wound-healing.mp4" poster="images/wound-healing.webp" autoplay muted loop playsinline preload="metadata" aria-label="Animated overview of Wound Healing Prediction"></video></div>
+        <div class="reel"><video src="images/wound-healing.mp4" poster="images/wound-healing.webp" muted loop playsinline preload="none" aria-label="Animated overview of Wound Healing Prediction"></video></div>
         <div>
           <h4 class="title">Machine Learning for Prognostication: Harnessing Chronic Wound Registry Data for Predicting Wound Healing Outcomes</h4>
           <div class="authors"><strong>Richmond J. X. Sin</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
@@ -488,21 +482,22 @@
     </div>
   </section>
 
-  <!-- ===== Awards ===== -->
+  <!-- ===== Awards and leadership ===== -->
   <section id="awards" class="folio">
-    <h2>Awards</h2>
+    <h2>Awards and leadership</h2>
     <div class="folio__body">
+      <h3 class="group">Awards</h3>
       <ul class="ledger">
         <li><span class="when">Jan 2026</span><div><div class="what">AISG PhD Fellowship</div><div class="where">AI Singapore</div></div></li>
         <li><span class="when">Nov 2023</span><div><div class="what">Gold Award, 23rd NUS School of Computing Term Project Showcase (STePS)</div><div class="where">National University of Singapore</div></div></li>
         <li><span class="when">Aug 2023</span><div><div class="what">NUS Community Impact (Mid-Term) Scholarship</div><div class="where">National University of Singapore</div></div></li>
-        <li><span class="when">May 2023</span><div><div class="what">A*STAR Research Internship Award (ARIA)</div><div class="where">A*STAR</div></div></li>
-        <li><span class="when">Oct 2022</span><div><div class="what">Student Life Award for Leadership (Distinction)</div><div class="where">National University of Singapore</div></div></li>
       </ul>
 
       <details class="more">
-        <summary>Show more awards (7 more)</summary>
+        <summary>Show more awards (9 more)</summary>
         <ul class="ledger">
+          <li><span class="when">May 2023</span><div><div class="what">A*STAR Research Internship Award (ARIA)</div><div class="where">A*STAR</div></div></li>
+          <li><span class="when">Oct 2022</span><div><div class="what">Student Life Award for Leadership (Distinction)</div><div class="where">National University of Singapore</div></div></li>
           <li><span class="when">May 2019</span><div><div class="what">Non Mihi Solum Award</div><div class="where">Anderson Junior College · awarded to one student per cohort</div></div></li>
           <li><span class="when">May 2019</span><div><div class="what">Valedictorian, Class of 2018</div><div class="where">Anderson Junior College · top student of the cohort</div></div></li>
           <li><span class="when">Mar 2019</span><div><div class="what">National Young Leaders Award (Merit)</div><div class="where">Halogen Foundation Singapore</div></div></li>
@@ -512,13 +507,8 @@
           <li><span class="when">Apr 2018</span><div><div class="what">Destination Imagination Champion (Science)</div><div class="where">Destination Imagination Singapore</div></div></li>
         </ul>
       </details>
-    </div>
-  </section>
 
-  <!-- ===== Leadership ===== -->
-  <section id="leadership" class="folio">
-    <h2>Leadership</h2>
-    <div class="folio__body">
+      <h3 class="group" id="leadership">Leadership</h3>
       <ul class="ledger">
         <li><span class="when">2021 – 2022</span><span>President, 42nd NUS Science Club Management Committee</span></li>
         <li><span class="when">2017 – 2018</span><span>President, 34th Anderson Junior College Students' Council</span></li>
@@ -587,9 +577,25 @@
       d.addEventListener('toggle', function () { s.textContent = d.open ? 'Show fewer' : closed; });
     });
 
-    // Respect reduced-motion preferences for animated thumbnails
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    // Paper covers stay still until someone wants them: they play on hover, and on touch screens
+    // only the most central cover plays while it is in view. Nothing moves with reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var reels = Array.prototype.slice.call(document.querySelectorAll('.reel'));
+      var play = function (r) { r.classList.add('playing'); var p = r.firstElementChild.play(); if (p) p.catch(function () { r.classList.remove('playing'); }); };
+      var stop = function (r) { if (!r.classList.contains('playing')) return; r.classList.remove('playing'); var v = r.firstElementChild; v.pause(); v.load(); };
+      if (matchMedia('(hover: hover)').matches) {
+        reels.forEach(function (r) {
+          r.addEventListener('mouseenter', function () { play(r); });
+          r.addEventListener('mouseleave', function () { stop(r); });
+        });
+      } else if ('IntersectionObserver' in window) {
+        var ratio = new Map(), io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { ratio.set(e.target, e.intersectionRatio); });
+          var best = reels.filter(function (r) { return (ratio.get(r) || 0) >= .75; })[0];
+          reels.forEach(function (r) { if (r !== best) stop(r); else if (!r.classList.contains('playing')) play(r); });
+        }, { threshold: [0, .75, 1] });
+        reels.forEach(function (r) { io.observe(r); });
+      }
     }
   })();
 </script>
