@@ -33,7 +33,8 @@ Check desktop, phone (375px) and dark mode before pushing.
   `cover.jpg` 3200×1600 (default), `cover-sm.jpg` 1600×800 (phones ≤640px), `cover-xl.jpg` 4800×2400 (≥1261px on 2× screens).
   If another size is ever needed, make it from `cover-xl.jpg`, the largest copy, and never enlarge it. The 6000×4000 original is
   kept by the owner outside this repo; only a different crop would need it.
-- Shape: `height: max(19.5rem, 33.333vw)` (3:1) on desktop; tablets (641–1260px) and phones have their own rules.
+- Shape: `height: max(16.5rem, 28.333vw)` on desktop; tablets (641–1260px) and phones have their own rules. The photo is placed from the
+  top (fixed offsets, explicit `background-size`), so changing the height trims only the bottom and never moves the sky or the name.
   Do **not** use `aspect-ratio` + `min-height` here — it forced the cover wider than the screen on phones.
 - The photo ends in a clean edge (no fade into the page).
 - `images/social.jpg` (1200×630) is the preview image for shared links: the same photo with the name and gold rule.
@@ -67,7 +68,7 @@ or browsers keep showing the old one.
 - The sparse-autoencoder paper (arXiv 2507.18918) is labelled "Preprint" and has a short summary like the other papers. Its repo and page are `Multilingual-SAE`.
 - The official degree title in Education stays "Ph.D. in Electrical and Electronic Engineering (AI Research)".
 - Awards follow the owner's LinkedIn honours list: three most recent shown, the rest behind "Show more awards". Leadership sits in the same section.
-- The name appears once, on the cover. The menu bar has no name.
+- The name appears once, on the cover. The menu bar has no name; its links are centred, with the dark mode button right beside them. No background music (tried and dropped).
 - Each paper has one venue label. Paper titles and covers are not links; the links are in the row below the authors.
 - The wound healing paper has no code or data online (confidential) and no PDF link.
 - Keep the writing plain: no em dashes in visible text.

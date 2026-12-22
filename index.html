@@ -97,8 +97,8 @@
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
     }
-    .nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
-    .nav-links { display: flex; gap: .25rem; margin: 0 auto 0 -.6rem; overflow-x: auto; scrollbar-width: none; font-family: var(--sans); font-size: .875rem; }
+    .nav .wrap { display: flex; align-items: center; justify-content: center; gap: 1.25rem; height: 3.75rem; }
+    .nav-links { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; font-family: var(--sans); font-size: .875rem; }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { color: var(--ink-2); padding: .35rem .6rem; border-radius: 4px; white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
@@ -112,10 +112,10 @@
     /* ---------- Cover ---------- */
     .cover {
       position: relative;
-      height: max(19.5rem, 33.333vw);   /* 3:1 shape keeps photo and text in proportion */
+      height: max(16.5rem, 28.333vw);   /* the photo is trimmed at the bottom only, so the sky and the name stay in place */
       background:
         linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%),
-        url("images/cover.jpg?v=3") center 54% / cover no-repeat;
+        url("images/cover.jpg?v=3") center -9vw / 100% auto no-repeat;
       scroll-margin-top: 4rem;
     }
     .cover__inner { position: relative; z-index: 1; }
@@ -218,7 +218,10 @@
     }
     /* Tablets: a touch more sky so the title clears the peaks */
     @media (min-width: 641px) and (max-width: 1260px) {
-      .cover { height: max(21.5rem, 33.333vw); background-position: center 34%, center 34%; }
+      .cover {
+        height: max(18.3rem, 28.333vw); background-size: auto, max(100%, 43rem) auto;
+        background-position: 0 0, center min(0px, calc(-.34 * (50vw - max(21.5rem, 33.333vw))));
+      }
       .cover__inner { padding-top: calc(4.08vw + 2rem); }
     }
     @media (max-width: 860px) {
@@ -233,7 +236,7 @@
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; align-items: start; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
-        height: 24rem; background-position: 100% 0, 100% 0;
+        height: 20.4rem; background-position: 0 0, 100% 0; background-size: auto, auto 24rem;
         background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
       }
       .cover__inner { justify-content: center; padding: 5.3rem 1rem 0; }
