@@ -50,7 +50,7 @@ Check desktop, phone (375px) and dark mode before pushing.
 ## Caching
 
 Images that get replaced keep their filename, so their links carry a version tag
-(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`). **Bump the tag whenever you replace a file**,
+(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`). **Bump the tag whenever you replace a file**,
 or browsers keep showing the old one.
 
 ## Content rules (decided by the owner)
