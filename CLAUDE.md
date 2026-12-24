@@ -7,8 +7,9 @@ site within about a minute. There is no build step.
 
 ## Files
 
-- `index.html` — the whole site: markup, inline CSS (top of file) and a small inline script (bottom).
+- `index.html` — markup, inline CSS and page scripts.
   Sections are marked with `<!-- ===== Name ===== -->` comments.
+- `alpine.js` — the illustrated opening and playback controls. No build step or external libraries.
 - `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `profile.jpg` (portrait),
   paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.mp4` + `.webp` poster, `multilingual-sae.mp4` + `.webp` poster, `wound-healing.mp4` + `.webp` poster).
   `post-reasoning.mp4` is the cover animation from the Post-Reasoning repo (`assets/post_reasoning_cover.gif`, rendered as MP4); its poster is the title card.
@@ -29,6 +30,11 @@ Check desktop, phone (375px) and dark mode before pushing.
 
 ## Cover (top of page)
 
+- The paper plane follows Richmond’s journey from NUS to working as a data scientist to NTU.
+  Keep the employer out of the opening and the name larger than the captions. Each milestone’s
+  `data-year` marks the start of that chapter on the flight path.
+  The opening takes its byline from the heading, then fades into the original cover. Direct section links
+  and reduced motion bypass playback. The static photo and name remain visible without JavaScript.
 - Photo: the owner's twilight Alps shot. **Use the copies in `images/`; the owner does not plan to change the photo.**
   `cover.jpg` 3200×1600 (default), `cover-sm.jpg` 1600×800 (phones ≤640px), `cover-xl.jpg` 4800×2400 (≥1261px on 2× screens).
   If another size is ever needed, make it from `cover-xl.jpg`, the largest copy, and never enlarge it. The 6000×4000 original is
@@ -68,7 +74,8 @@ or browsers keep showing the old one.
 - The sparse-autoencoder paper (arXiv 2507.18918) is labelled "Preprint" and has a short summary like the other papers. Its repo and page are `Multilingual-SAE`.
 - The official degree title in Education stays "Ph.D. in Electrical and Electronic Engineering (AI Research)".
 - Awards follow the owner's LinkedIn honours list: three most recent shown, the rest behind "Show more awards". Leadership sits in the same section.
-- The name appears once, on the cover. The menu bar has no name; its links are centred, with the dark mode button right beside them. No background music (tried and dropped).
+- The name appears on the cover. The menu bar has centred links and a dark mode button. On phones,
+  Experience, Education and Awards are under More. No background music (tried and dropped).
 - Each paper has one venue label. Paper titles and covers are not links; the links are in the row below the authors.
 - The wound healing paper has no code or data online (confidential) and no PDF link.
 - Keep the writing plain: no em dashes in visible text.

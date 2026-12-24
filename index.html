@@ -17,9 +17,17 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2323426e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'>R</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  </script>
+  <script defer src="alpine.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: light;
       --paper: #f9f7f3;
       --paper-raised: #fffefb;
       --ink: #1c1b19;
@@ -44,6 +52,7 @@
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
+        color-scheme: dark;
         --paper: #15171a;
         --paper-raised: #1b1e22;
         --ink: #ebe7df;
@@ -61,6 +70,7 @@
       }
     }
     :root[data-theme="dark"] {
+      color-scheme: dark;
       --paper: #15171a;
       --paper-raised: #1b1e22;
       --ink: #ebe7df;
@@ -103,6 +113,8 @@
     .nav-links a { color: var(--ink-2); padding: .35rem .6rem; border-radius: 4px; white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
     .nav-links a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+    .nav-more { display: none; }
+    .nav-extra { display: contents; }
     .icon-btn {
       flex: none; width: 2.1rem; height: 2.1rem; border-radius: 6px; border: 1px solid var(--rule);
       background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center;
@@ -122,12 +134,56 @@
     /* Text sits over the centre-right of the photo, where the skyline is lowest */
     .cover__inner { display: flex; justify-content: flex-end; padding: max(2.6rem, calc(7.32vw - 1.65rem)) 11vw 0 0;   /* centres the name in the open sky */ }
     .cover__text { text-align: center; color: #fbfaf7; text-shadow: 0 1px 3px rgba(8, 14, 30, .45), 0 2px 24px rgba(12, 22, 45, .6); }
-    .cover h1 {
+    .cover h1, .byline {
       font-family: var(--display); font-weight: 500; line-height: 1; letter-spacing: .005em;
       font-size: clamp(2.2rem, 3.8vw, 4.4rem); margin: 0; white-space: nowrap;
     }
     .nobr { white-space: nowrap; }
-    .cover__rule { width: 4.5rem; height: 2px; background: #f0be8c; margin: 1.05rem auto .85rem; border: 0; }
+    .cover__rule, .byline::after { width: 4.5rem; height: 2px; background: #f0be8c; margin: 1.05rem auto .85rem; border: 0; }
+
+    /* The film shares the photo's frame. The original cover is always underneath. */
+    .opening {
+      position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
+      background: var(--paper); color: var(--ink);
+    }
+    .opening canvas { position: absolute; width: 100%; height: 100%; }
+    .byline {
+      position: absolute; left: 71%; top: 9%; transform: translateX(-50%);
+      color: var(--accent);
+    }
+    .byline::after { content: ""; display: block; margin: .22em auto 0; }
+    .milestone {
+      position: absolute; left: 71%; top: 29%; transform: translateX(-50%);
+      width: 45%; max-width: 32em; margin: 0; text-align: center; text-wrap: balance;
+      font: 400 clamp(1rem, 1.48vw, 1.75rem)/1.3 var(--serif);
+    }
+    .playback {
+      position: absolute; z-index: 3; right: clamp(.6rem, 1.5vw, 2rem); bottom: 1rem;
+      display: flex; gap: .35rem; color: white;
+    }
+    .playback[hidden], .playback [hidden] { display: none; }
+    .playback button {
+      display: grid; place-items: center; padding: 0; width: 2.5rem; height: 2.5rem;
+      background: rgba(12,28,46,.5); border: 1px solid #ffffff66; color: inherit;
+      border-radius: 50%; cursor: pointer;
+    }
+    .playback button:hover, .playback button:focus-visible { background: #162d47; border-color: white; }
+    .playback button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    .playback svg { width: 1.1rem; height: 1.1rem; }
+    @media (min-width: 641px) and (max-width: 960px) {
+      .milestone { top: 27%; }
+    }
+    @media (max-width: 640px) {
+      .byline { left: 50%; top: 7%; }
+      .milestone { left: 50%; top: 23%; width: 93%; max-width: 26rem; font-size: clamp(1rem, 4.4vw, 1.08rem); }
+      .plate { z-index: 3; }
+      .playback { bottom: .7rem; right: .5rem; flex-direction: column; }
+      .playback button { width: 2.25rem; height: 2.25rem; }
+    }
+    @media print, (prefers-reduced-motion: reduce) {
+      .opening, .playback { display: none; }
+      html { scroll-behavior: auto; }
+    }
 
     /* ---------- Title page ---------- */
     .hero {
@@ -232,7 +288,24 @@
     @media (max-width: 640px) {
       :root { --gutter: 1rem; }
       body { font-size: 1.08rem; }
-      .nav-links { flex: 1; }
+      .nav .wrap { gap: .5rem; }
+      .nav-links { gap: 0; font-size: clamp(.75rem, 3.65vw, .875rem); }
+      .nav-links a, .nav-more { padding: .55rem min(2vw, .6rem); }
+      .nav-more:not([hidden]) {
+        display: inline-flex; align-items: center; gap: .3rem; background: none;
+        border: 0; cursor: pointer; font: inherit; color: var(--ink-2);
+      }
+      .nav-more::after {
+        content: ""; width: .35rem; height: .35rem; border: solid currentColor;
+        border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg);
+      }
+      .nav-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+      .nav-more:not([hidden]) + .nav-extra { display: none; }
+      .nav-more[aria-expanded="true"] + .nav-extra {
+        display: flex; justify-content: center; background: var(--paper-raised);
+        position: absolute; top: 100%; left: 0; right: 0; padding: .4rem 0;
+        border-block: 1px solid var(--rule); box-shadow: var(--shadow);
+      }
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; align-items: start; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
@@ -240,7 +313,7 @@
         background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
       }
       .cover__inner { justify-content: center; padding: 5.3rem 1rem 0; }
-      .cover h1 { font-size: min(2.05rem, 9.4vw); }
+      .cover h1, .byline { font-size: min(2.05rem, 9.4vw); }
       .pub { grid-template-columns: 1fr; gap: .9rem; }
       .ledger > li { grid-template-columns: 1fr; gap: .1rem; }
       .ledger .when { padding-top: 0; }
@@ -260,9 +333,12 @@
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#awards">Awards</a>
+      <button class="nav-more" hidden aria-expanded="false" aria-controls="nav-extra">More</button>
+      <div id="nav-extra" class="nav-extra">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+      </div>
     </div>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -277,6 +353,31 @@
       <h1>Richmond Sin <span class="nobr">Jing Xuan</span></h1>
       <hr class="cover__rule">
     </div>
+  </div>
+  <div class="opening" aria-hidden="true" hidden>
+    <canvas></canvas>
+    <span class="byline"></span>
+    <p class="milestone" data-year="2021" data-seconds="3.5">
+      At NUS, I studied data science, <span class="nobr">led the <strong>Students' Science Club</strong></span> and helped teach algorithms.
+    </p>
+    <p class="milestone" data-year="2025" data-seconds="2.5">
+      After graduation, I worked as a data scientist.
+    </p>
+    <p class="milestone" data-year="2026" data-seconds="3.5">
+      I’m now doing my PhD at NTU’s DeCLaRe&nbsp;Lab, studying how AI agents reason and act.
+    </p>
+  </div>
+  <div class="playback" hidden>
+    <button type="button" id="playback" aria-label="Pause intro" title="Pause intro">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path id="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        <path id="play" hidden d="M6 3l14 9-14 9z"/>
+        <path id="replay" hidden d="M4 10a8 8 0 1 1 1.1 6M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" id="skip" aria-label="Skip intro" title="Skip intro">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4l12 8-12 8zm13 0h2.5v16H17z"/></svg>
+    </button>
   </div>
 </section>
 
@@ -513,7 +614,7 @@
 
       <h3 class="group" id="leadership">Leadership</h3>
       <ul class="ledger">
-        <li><span class="when">2021 – 2022</span><span>President, 42nd NUS Science Club Management Committee</span></li>
+        <li><span class="when">2021 – 2022</span><span>President, 42nd NUS Students' Science Club Management Committee</span></li>
         <li><span class="when">2017 – 2018</span><span>President, 34th Anderson Junior College Students' Council</span></li>
       </ul>
     </div>
@@ -544,13 +645,26 @@
     var root = document.documentElement;
 
     // Theme toggle (remembers choice)
-    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
     document.getElementById('themeBtn').addEventListener('click', function () {
       var cur = root.getAttribute('data-theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       var next = cur === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // Keep full section labels on small screens.
+    const more = document.querySelector('.nav-more');
+    more.hidden = false;
+    document.addEventListener('click', e => {
+      const open = more.contains(e.target) && more.getAttribute('aria-expanded') === 'false';
+      more.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && more.getAttribute('aria-expanded') === 'true') {
+        more.setAttribute('aria-expanded', 'false');
+        more.focus();
+      }
     });
 
     // Highlight the nav link of the section in view
@@ -561,11 +675,6 @@
       sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
-      var active = links[idx];
-      if (active && window.innerWidth <= 640) {
-        var bar = active.parentNode, l = active.offsetLeft, r = l + active.offsetWidth;
-        if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16;
-      }
       document.getElementById('toTop').classList.toggle('show', window.scrollY > 600);
     }
     window.addEventListener('scroll', onScroll, { passive: true });

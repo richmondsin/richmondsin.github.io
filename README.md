@@ -13,8 +13,12 @@ Then open http://127.0.0.1:8124.
 
 ## Updating
 
-Everything is in `index.html`. Sections are marked with `<!-- ===== Name ===== -->` comments.
+Page content and styles are in `index.html`. Sections are marked with `<!-- ===== Name ===== -->` comments.
 
+- **Opening animation:** edit the journey milestones in the Cover section. The paper plane flight,
+  illustrated landscape and playback controls run in `alpine.js`. The byline follows the cover heading.
+  Set each milestone’s duration with `data-seconds`. The final transition to the photo takes one second.
+  Test both themes, phone and desktop layouts, and reduced motion. The photo is the fallback without JavaScript.
 - **News:** add an `<li>` at the top of the News list.
 - **New paper:** copy an `<article class="pub">` block into the right year group in Publications
   (or add a new `<div class="pubyear">` group for a new year). Each paper has a thumbnail, title, authors,
