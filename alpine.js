@@ -16,7 +16,10 @@
   const toggle = controls.querySelector('#playback');
   const skip = controls.querySelector('#skip');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return;
+  if (!ctx || !window.ResizeObserver || !window.IntersectionObserver || !window.AbortController) return;
+  // Play on a fresh homepage visit or reload, never on a return via history.
+  if (reduced.matches || (location.hash && location.hash !== '#top') ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
 
   const duration = storyEnd + 1;
   const H = 450;
@@ -261,8 +264,8 @@
     film.style.opacity = 1 - ease(elapsed, storyEnd, duration);
   }
 
-  let time = duration, last = 0, frame;
-  let playing = false, visible = true;
+  let time = 0, last = 0, frame;
+  let playing = true;
   function tick(now) {
     if (last) time = Math.min(duration, time + (now - last)/1000);
     last = now;
@@ -273,50 +276,50 @@
   function schedule() {
     cancelAnimationFrame(frame);
     last = 0;
-    if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (playing && !document.hidden) frame = requestAnimationFrame(tick);
   }
-  function playback(active) {
-    playing = active;
-    const ended = time >= duration;
-    const icon = ended ? 'replay' : playing ? 'pause' : 'play';
+  function togglePlayback() {
+    playing = !playing;
+    const icon = playing ? 'pause' : 'play';
     toggle.querySelectorAll('path').forEach(p => p.toggleAttribute('hidden', p.id !== icon));
-    toggle.title = (ended ? 'Replay' : playing ? 'Pause' : 'Resume') + ' intro';
+    toggle.title = (playing ? 'Pause' : 'Resume') + ' intro';
     toggle.setAttribute('aria-label', toggle.title);
-    if (ended && document.activeElement === skip) toggle.focus({preventScroll:true});
-    skip.hidden = ended;
     schedule();
   }
   function finish() {
-    time = duration;
-    playback(false);
-    film.hidden = true;
+    cancelAnimationFrame(frame);
+    playing = false;
+    listeners.abort();
+    themeObserver.disconnect();
+    sizeObserver.disconnect();
+    visibilityObserver.disconnect();
+    controls.hidden = film.hidden = true;
     canvas.width = 0;
     ridges = null;
   }
-  function start() {
-    if (reduced.matches) return;
-    compose();
-    time = 0;
-    paint(time);
-    film.hidden = false;
-    playback(true);
-  }
   function refresh() {
-    if (time < duration) { compose(); paint(time); }
+    compose();
+    paint(time);
   }
 
-  toggle.addEventListener('click', () => time >= duration ? start() : playback(!playing));
-  skip.addEventListener('click', finish);
-  document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', finish);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
-  new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  new ResizeObserver(refresh).observe(cover);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  }).observe(cover);
-  if (!location.hash || location.hash === '#top') start();
-  else finish();
-  controls.hidden = false;
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  const themeObserver = new MutationObserver(refresh);
+  const sizeObserver = new ResizeObserver(refresh);
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) finish();
+  });
+  toggle.addEventListener('click', togglePlayback, options);
+  skip.addEventListener('click', finish, options);
+  document.getElementById('toTop').addEventListener('click', finish, options);
+  document.addEventListener('visibilitychange', schedule, options);
+  window.addEventListener('pagehide', finish, options);
+  reduced.addEventListener('change', finish, options);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh, options);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  sizeObserver.observe(cover);
+  visibilityObserver.observe(cover);
+  refresh();
+  controls.hidden = film.hidden = false;
+  schedule();
 })();

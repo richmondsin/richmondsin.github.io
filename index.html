@@ -23,7 +23,8 @@
       if (theme) document.documentElement.setAttribute('data-theme', theme);
     } catch (e) {}
   </script>
-  <script defer src="alpine.js"></script>
+  <script defer src="alpine.js?v=2"></script>
+  <script defer src="flight.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -260,12 +261,33 @@
 
     footer { border-top: 1px solid var(--rule-strong); padding: 1.5rem 0 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
+    /* The ring tracks reading progress. The plane takes off from its centre. */
+    .symbols { position: absolute; pointer-events: none; }
     .to-top {
-      position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.6rem; height: 2.6rem; border-radius: 50%;
-      background: var(--paper-raised); border: 1px solid var(--rule); color: var(--ink-2); box-shadow: var(--shadow);
-      display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s;
+      position: fixed; z-index: 19; right: 1.25rem; bottom: 1.25rem;
+      width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%;
+      background: var(--paper-raised); box-shadow: var(--shadow); cursor: pointer;
+      display: grid; place-items: center; opacity: 0; visibility: hidden;
+      transition: opacity .2s, visibility .2s;
     }
-    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top.show { opacity: 1; visibility: visible; }
+    .to-top.flying { visibility: hidden; transition: none; }
+    .meter { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .fly-icon { width: 65%; height: 64%; transform: rotate(-62deg); transition: transform .25s; }
+    .to-top:hover .fly-icon, .to-top:focus-visible .fly-icon { transform: rotate(-94deg) scale(1.12); }
+    .flight { position: fixed; inset: 0; z-index: 22; width: 100%; height: 100%; pointer-events: none; }
+    .flight use { filter: drop-shadow(0 3px 2px #041b3633); }
+    @media (max-width: 640px) {
+      .to-top {
+        width: 2.8rem; height: 2.8rem; right: .5rem;
+        bottom: max(.75rem, env(safe-area-inset-bottom));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .to-top, .fly-icon { transition: none; }
+      .to-top:hover .fly-icon, .to-top:focus-visible .fly-icon { transform: rotate(-62deg); }
+    }
+    @media print { .flight { display: none; } }
 
     /* ---------- Responsive ---------- */
     /* Large high-resolution screens get an extra-sharp cover */
@@ -372,7 +394,6 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path id="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
         <path id="play" hidden d="M6 3l14 9-14 9z"/>
-        <path id="replay" hidden d="M4 10a8 8 0 1 1 1.1 6M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </button>
     <button type="button" id="skip" aria-label="Skip intro" title="Skip intro">
@@ -636,8 +657,22 @@
   </footer>
 </main>
 
-<button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="glider" viewBox="-67 -45 134 96">
+    <g stroke="#203c58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-62-32 62 0-29 1Z" fill="#fffdf7"/>
+      <path d="M-29 1 62 0-21 40Z" fill="#c96a32"/>
+      <path d="M-21 40-8 9 62 0Z" fill="#ffb658"/>
+      <path d="M-8 9 62 0-42 43Z" fill="#fff2d6"/>
+    </g>
+  </symbol>
+</svg>
+<button class="to-top" id="toTop" aria-label="Fly back to top" title="Fly back to top" tabindex="-1">
+  <svg class="meter" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+    <circle cx="26" cy="26" r="24" stroke="var(--rule)" stroke-width="2"/>
+    <circle cx="26" cy="26" r="24" pathLength="100" id="read" stroke="#df8b44" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+  </svg>
+  <svg class="fly-icon" aria-hidden="true"><use href="#glider"/></svg>
 </button>
 
 <script>
@@ -675,12 +710,10 @@
       sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
-      document.getElementById('toTop').classList.toggle('show', window.scrollY > 600);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    document.getElementById('toTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.getElementById('yr').textContent = new Date().getFullYear();
 
     // "Show more" toggles switch their label to "Show fewer" when open

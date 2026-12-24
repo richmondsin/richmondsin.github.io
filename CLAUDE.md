@@ -10,6 +10,7 @@ site within about a minute. There is no build step.
 - `index.html` — markup, inline CSS and page scripts.
   Sections are marked with `<!-- ===== Name ===== -->` comments.
 - `alpine.js` — the illustrated opening and playback controls. No build step or external libraries.
+- `flight.js` — the reading progress ring and paper plane that takes visitors back to the cover.
 - `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `profile.jpg` (portrait),
   paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.mp4` + `.webp` poster, `multilingual-sae.mp4` + `.webp` poster, `wound-healing.mp4` + `.webp` poster).
   `post-reasoning.mp4` is the cover animation from the Post-Reasoning repo (`assets/post_reasoning_cover.gif`, rendered as MP4); its poster is the title card.
@@ -33,8 +34,11 @@ Check desktop, phone (375px) and dark mode before pushing.
 - The paper plane follows Richmond’s journey from NUS to working as a data scientist to NTU.
   Keep the employer out of the opening and the name larger than the captions. Each milestone’s
   `data-year` marks the start of that chapter on the flight path.
-  The opening takes its byline from the heading, then fades into the original cover. Direct section links
-  and reduced motion bypass playback. The static photo and name remain visible without JavaScript.
+  The opening takes its byline from the heading, then fades into the original cover. It plays once on
+  a fresh homepage visit or refresh. Direct section links, history navigation and reduced motion bypass
+  playback. The static photo and name remain visible without JavaScript.
+- The return flight ends on the Alps photo. It replaces the current URL with `/` without reloading
+  the page or replaying the intro. Reduced motion skips the flight and scrolls to the top immediately.
 - Photo: the owner's twilight Alps shot. **Use the copies in `images/`; the owner does not plan to change the photo.**
   `cover.jpg` 3200×1600 (default), `cover-sm.jpg` 1600×800 (phones ≤640px), `cover-xl.jpg` 4800×2400 (≥1261px on 2× screens).
   If another size is ever needed, make it from `cover-xl.jpg`, the largest copy, and never enlarge it. The 6000×4000 original is
