@@ -23,9 +23,10 @@
       if (theme) document.documentElement.setAttribute('data-theme', theme);
     } catch (e) {}
   </script>
-  <script defer src="alpine.js?v=5"></script>
-  <script defer src="flight.js"></script>
-  <script defer src="daynight.js?v=1"></script>
+  <script defer src="aurora.js?v=7"></script>
+  <script defer src="alpine.js?v=11"></script>
+  <script defer src="flight.js?v=4"></script>
+  <script defer src="daynight.js?v=4"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     /* Typed values, so the page can fade between day and night */
@@ -33,14 +34,16 @@
     @property --paper-raised { syntax: "<color>"; inherits: true; initial-value: #fffefb; }
     @property --ink { syntax: "<color>"; inherits: true; initial-value: #1c1b19; }
     @property --ink-2 { syntax: "<color>"; inherits: true; initial-value: #48443d; }
-    @property --ink-3 { syntax: "<color>"; inherits: true; initial-value: #857f74; }
+    @property --ink-3 { syntax: "<color>"; inherits: true; initial-value: #6a6359; }
     @property --rule { syntax: "<color>"; inherits: true; initial-value: #e2ddd3; }
     @property --rule-strong { syntax: "<color>"; inherits: true; initial-value: #1c1b19; }
     @property --accent { syntax: "<color>"; inherits: true; initial-value: #23426e; }
     @property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #142c4e; }
     @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: #e7ecf3; }
     @property --title { syntax: "<color>"; inherits: true; initial-value: #85531f; }
+    @property --ring { syntax: "<color>"; inherits: true; initial-value: #df8b44; }
     @property --name { syntax: "<color>"; inherits: true; initial-value: #1c1b19; }
+    @property --byline { syntax: "<color>"; inherits: true; initial-value: #23426e; }
     @property --highlight { syntax: "<color>"; inherits: true; initial-value: #f1ede4; }
 
     :root {
@@ -50,14 +53,16 @@
       --paper-raised: #fffefb;
       --ink: #1c1b19;
       --ink-2: #48443d;
-      --ink-3: #857f74;
+      --ink-3: #6a6359;
       --rule: #e2ddd3;
       --rule-strong: #1c1b19;
       --accent: #23426e;
       --accent-hover: #142c4e;
       --accent-tint: #e7ecf3;
       --title: #85531f;
+      --ring: #df8b44;
       --name: #1c1b19;
+      --byline: #23426e;
       --highlight: #f1ede4;
       --shadow: 0 1px 2px rgba(28, 27, 25, .06), 0 8px 24px rgba(28, 27, 25, .08);
       --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -72,38 +77,42 @@
       :root:not([data-theme="light"]) {
         color-scheme: dark;
         --is-night: 1;
-        --paper: #15171a;
-        --paper-raised: #1b1e22;
-        --ink: #ebe7df;
-        --ink-2: #c3beb4;
-        --ink-3: #8d887f;
-        --rule: #2c3036;
-        --rule-strong: #ebe7df;
-        --accent: #9fbbe3;
-        --accent-hover: #c4d6f0;
-        --accent-tint: #1f2a3a;
+        --paper: #0b141d;
+        --paper-raised: #13202d;
+        --ink: #e4ebf1;
+        --ink-2: #b6c5d1;
+        --ink-3: #8fa5b6;
+        --rule: #1f3040;
+        --rule-strong: #587490;
+        --accent: #8ecbee;
+        --accent-hover: #c4e6f8;
+        --accent-tint: #162b3f;
         --title: #f0be8c;
-        --name: #ffffff;
-        --highlight: #1c2026;
+        --ring: #8ecbee;
+        --name: #f5f9fc;
+        --byline: #fbfaf7;
+        --highlight: #111f2d;
         --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
       --is-night: 1;
-      --paper: #15171a;
-      --paper-raised: #1b1e22;
-      --ink: #ebe7df;
-      --ink-2: #c3beb4;
-      --ink-3: #8d887f;
-      --rule: #2c3036;
-      --rule-strong: #ebe7df;
-      --accent: #9fbbe3;
-      --accent-hover: #c4d6f0;
-      --accent-tint: #1f2a3a;
+      --paper: #0b141d;
+      --paper-raised: #13202d;
+      --ink: #e4ebf1;
+      --ink-2: #b6c5d1;
+      --ink-3: #8fa5b6;
+      --rule: #1f3040;
+      --rule-strong: #587490;
+      --accent: #8ecbee;
+      --accent-hover: #c4e6f8;
+      --accent-tint: #162b3f;
       --title: #f0be8c;
-      --name: #ffffff;
-      --highlight: #1c2026;
+      --ring: #8ecbee;
+      --name: #f5f9fc;
+      --byline: #fbfaf7;
+      --highlight: #111f2d;
       --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
     }
 
@@ -115,7 +124,7 @@
         --ink-turn: 0s var(--flip, 1s);
         transition: --paper var(--turn), --paper-raised var(--turn), --rule var(--turn), --accent-tint var(--turn), --highlight var(--turn),
           --ink var(--ink-turn), --ink-2 var(--ink-turn), --ink-3 var(--ink-turn), --rule-strong var(--ink-turn), --accent var(--ink-turn),
-          --accent-hover var(--ink-turn), --title var(--ink-turn), --name var(--ink-turn);
+          --accent-hover var(--ink-turn), --title var(--ink-turn), --ring var(--ink-turn), --name var(--ink-turn), --byline var(--ink-turn);
       }
     }
 
@@ -127,6 +136,35 @@
       font-optical-sizing: auto;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
+    /* Behind the whole page, still while it scrolls: the cover's dawn by day, a deep blue night with fine stars after dark */
+    body::before, body::after, html::after { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 100lvh; pointer-events: none; }
+    body::before { background: linear-gradient(#f2f4f7, #f8f7f4 36%, #faf5ee 74%, #faeee4); opacity: calc(1 - var(--is-night)); }
+    body::after { background: linear-gradient(#0a1119, #0a151f 48%, #0c1b29 80%, #0e2132); opacity: var(--is-night); }
+    html::after {   /* fine stars, clear in the margins and faint behind the text */
+      opacity: calc(.6 * var(--is-night));
+      background-image:
+        radial-gradient(circle at 126px 161px, rgba(255, 232, 210, 0.3) .5px, transparent 1.1px),
+        radial-gradient(circle at 208px 251px, rgba(255, 255, 255, 0.4) .5px, transparent 1.1px),
+        radial-gradient(circle at 40px 16px, rgba(255, 232, 210, 0.65) .5px, transparent 1.1px),
+        radial-gradient(circle at 154px 415px, rgba(255, 255, 255, 0.3) .5px, transparent 1.1px),
+        radial-gradient(circle at 272px 280px, rgba(214, 222, 255, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 405px 94px, rgba(214, 222, 255, 0.3) .5px, transparent 1.1px),
+        radial-gradient(circle at 115px 488px, rgba(255, 232, 210, 0.3) .5px, transparent 1.1px),
+        radial-gradient(circle at 419px 139px, rgba(255, 255, 255, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 90px 164px, rgba(255, 232, 210, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 387px 50px, rgba(255, 232, 210, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 403px 265px, rgba(255, 255, 255, 0.4) .5px, transparent 1.1px),
+        radial-gradient(circle at 259px 248px, rgba(255, 255, 255, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 566px 159px, rgba(214, 222, 255, 0.3) .5px, transparent 1.1px),
+        radial-gradient(circle at 592px 366px, rgba(255, 232, 210, 0.5) .5px, transparent 1.1px),
+        radial-gradient(circle at 205px 217px, rgba(255, 232, 210, 0.65) .5px, transparent 1.1px),
+        radial-gradient(circle at 301px 226px, rgba(255, 255, 255, 0.65) .5px, transparent 1.1px),
+        radial-gradient(circle at 244px 162px, rgba(255, 255, 255, 0.5) .5px, transparent 1.1px);
+      background-size: 430px 520px, 430px 520px, 430px 520px, 430px 520px, 430px 520px, 430px 520px, 430px 520px, 430px 520px, 430px 520px, 610px 390px, 610px 390px, 610px 390px, 610px 390px, 610px 390px, 610px 390px, 610px 390px, 610px 390px;
+      -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, .3) 24% 76%, #000);
+      mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, .3) 24% 76%, #000);
+    }
+    @media (prefers-reduced-motion: no-preference) { body::before, body::after, html::after { transition: opacity var(--turn); } }
     a { color: var(--accent); text-decoration: none; }
     a:hover { color: var(--accent-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
@@ -227,21 +265,56 @@
     .cover {
       position: relative;
       height: max(16.5rem, 28.333vw);   /* the photo is trimmed at the bottom only, so the sky and the name stay in place */
-      background:
-        linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%),
-        url("images/cover.jpg?v=3") center -9vw / 100% auto no-repeat;
+      isolation: isolate;
+      --photo: url("images/cover.jpg?v=3");
+      --night-photo: url("images/cover-night.jpg?v=1");
+      --at: center -9vw;
+      --size: 100% auto;
+      --shade: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%);
+      --mist: 4.5rem;    /* the length of the fade into the page */
+      --spill: 3.25rem;  /* the part of it below the cover, so the mountains themselves stay whole */
+      --film-mist: 3rem; /* the same for the opening, which ends with the cover */
       scroll-margin-top: 4rem;
+    }
+    /* The photo by day, and above it the same photo at night, both dissolving into the page at the foot of the mountains */
+    .cover::before, .cover::after {
+      content: ""; position: absolute; inset: 0 0 calc(-1 * var(--spill)); z-index: -1; pointer-events: none;
+      background: var(--shade), var(--photo) var(--at) / var(--size) no-repeat;
+    }
+    .cover::after { z-index: -2; }
+    .cover::before, .cover::after, .opening {
+      /* A long, slow tail: on a light page even a trace of dark rock shows as a line */
+      --melt: linear-gradient(to top, transparent 2px, rgba(0, 0, 0, 0.008) calc(0.1 * var(--mist)), rgba(0, 0, 0, 0.03) calc(0.2 * var(--mist)), rgba(0, 0, 0, 0.08) calc(0.3 * var(--mist)), rgba(0, 0, 0, 0.165) calc(0.4 * var(--mist)), rgba(0, 0, 0, 0.3) calc(0.5 * var(--mist)), rgba(0, 0, 0, 0.47) calc(0.6 * var(--mist)), rgba(0, 0, 0, 0.66) calc(0.7 * var(--mist)), rgba(0, 0, 0, 0.83) calc(0.8 * var(--mist)), rgba(0, 0, 0, 0.95) calc(0.9 * var(--mist)), #000 var(--mist));
+      -webkit-mask-image: var(--melt); mask-image: var(--melt);
+    }
+    /* The photo's fade. While the opening plays it also stays out of the opening's own fade, then comes in softly (alpine.js sets --reveal) */
+    .cover::before, .cover::after {
+      --in: var(--reveal, 1);
+      --clear: calc(var(--film-mist) + var(--spill));
+      --melt: linear-gradient(to top, transparent 2px,
+        rgba(0, 0, 0, calc(0.008 * var(--in))) calc(0.1 * var(--mist)), rgba(0, 0, 0, calc(0.03 * var(--in))) calc(0.2 * var(--mist)), rgba(0, 0, 0, calc(0.08 * var(--in))) calc(0.3 * var(--mist)),
+        rgba(0, 0, 0, calc(0.165 * var(--in))) calc(0.4 * var(--mist)), rgba(0, 0, 0, calc(0.3 * var(--in))) calc(0.5 * var(--mist)), rgba(0, 0, 0, calc(0.47 * var(--in))) calc(0.6 * var(--mist)),
+        rgba(0, 0, 0, calc(0.66 * var(--in))) calc(0.7 * var(--mist)), rgba(0, 0, 0, calc(0.83 * var(--in))) calc(0.8 * var(--mist)), rgba(0, 0, 0, calc(0.95 * var(--in))) calc(0.9 * var(--mist)),
+        rgba(0, 0, 0, var(--in)) var(--mist), rgba(0, 0, 0, var(--in)) var(--clear), #000 calc(var(--clear) + var(--film-mist)));
     }
     /* After dark: the same photo under a purple, starry sky, in exactly the same place. In light mode it is
        fetched once the page is quiet (daynight.js adds .night-ready), so it never slows the first view. */
-    .cover { --night-photo: url("images/cover-night.jpg?v=1"); }
-    .cover::before { content: ""; position: absolute; inset: 0; background: inherit; background-image: none; opacity: var(--is-night); pointer-events: none; }
-    :root[data-theme="dark"] .cover::before, .night-ready .cover::before { background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), var(--night-photo); }
+    .cover::before { background: none; opacity: var(--is-night); }
+    :root[data-theme="dark"] .cover::before, .night-ready .cover::before { background: var(--shade), var(--night-photo) var(--at) / var(--size) no-repeat; }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .cover::before { background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), var(--night-photo); }
+      :root:not([data-theme="light"]) .cover::before { background: var(--shade), var(--night-photo) var(--at) / var(--size) no-repeat; }
+    }
+    /* The northern lights (aurora.js), kept to the sky by a mask of the photo's own ridge */
+    .aurora {
+      position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      mix-blend-mode: screen; opacity: var(--is-night);
+    }
+    :root[data-theme="dark"] .aurora, .night-ready .aurora { -webkit-mask: url("images/cover-sky.webp?v=2") var(--at) / var(--size) no-repeat; mask: url("images/cover-sky.webp?v=2") var(--at) / var(--size) no-repeat; }   /* fetched like the night photo */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .aurora { -webkit-mask: url("images/cover-sky.webp?v=2") var(--at) / var(--size) no-repeat; mask: url("images/cover-sky.webp?v=2") var(--at) / var(--size) no-repeat; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .cover::before { transition: opacity var(--turn); }
+      .cover::before, .aurora { transition: opacity var(--turn); }
       .plate img { transition: box-shadow var(--turn); }
     }
     .cover__inner { position: relative; z-index: 1; }
@@ -258,13 +331,15 @@
     /* The film shares the photo's frame. The original cover is always underneath. */
     .opening {
       position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
-      background: var(--paper); color: var(--ink);
+      color: var(--ink);
+      --mist: var(--film-mist);
     }
     .opening canvas { position: absolute; width: 100%; height: 100%; }
     .byline {
       position: absolute; left: 71%; top: 9%; transform: translateX(-50%);
-      color: var(--accent);
+      color: var(--byline);
     }
+    .byline, .milestone { text-shadow: 0 1px 3px rgba(8, 14, 30, calc(.6 * var(--is-night))), 0 0 20px rgba(8, 18, 34, calc(.75 * var(--is-night))); }
     .byline::after { content: ""; display: block; margin: .22em auto 0; }
     .milestone {
       position: absolute; left: 71%; top: 29%; transform: translateX(-50%);
@@ -290,7 +365,6 @@
     @media (max-width: 640px) {
       .byline { left: 50%; top: 7%; }
       .milestone { left: 50%; top: 23%; width: 93%; max-width: 26rem; font-size: clamp(1rem, 4.4vw, 1.08rem); }
-      .plate { z-index: 3; }
       .playback { bottom: .7rem; right: .5rem; flex-direction: column; }
       .playback button { width: 2.25rem; height: 2.25rem; }
     }
@@ -301,6 +375,7 @@
 
     /* ---------- Title page ---------- */
     .hero {
+      position: relative; z-index: 1;   /* above the end of the photo's fade */
       display: grid; grid-template-columns: 15rem 1fr; gap: 3.5rem; align-items: center;
       padding: 3.25rem 0 3rem;
     }
@@ -386,7 +461,10 @@
     .to-top.show { opacity: 1; visibility: visible; }
     .to-top.flying { visibility: hidden; transition: none; }
     .meter { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .fly-icon { width: 65%; height: 64%; transform: rotate(-62deg); transition: transform .25s; }
+    .fly-icon, .star-icon { grid-area: 1 / 1; transition: transform .25s, opacity .5s; }
+    .fly-icon { width: 50%; height: 49%; transform: rotate(-62deg); opacity: calc(1 - var(--is-night)); }
+    .star-icon { width: 42%; height: 42%; opacity: var(--is-night); filter: drop-shadow(0 0 4px #6fe3c0); }   /* after dark it is a star */
+    .to-top:hover .star-icon, .to-top:focus-visible .star-icon { transform: translateY(-3px) rotate(45deg) scale(1.15); }
     .to-top:hover .fly-icon, .to-top:focus-visible .fly-icon { transform: rotate(-94deg) scale(1.12); }
     .flight { position: fixed; inset: 0; z-index: 22; width: 100%; height: 100%; pointer-events: none; }
     .flight use { filter: drop-shadow(0 3px 2px #041b3633); }
@@ -397,21 +475,22 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .to-top, .fly-icon { transition: none; }
+      .to-top, .fly-icon, .star-icon { transition: none; }
       .to-top:hover .fly-icon, .to-top:focus-visible .fly-icon { transform: rotate(-62deg); }
+      .to-top:hover .star-icon, .to-top:focus-visible .star-icon { transform: none; }
     }
     @media print { .flight { display: none; } }
 
     /* ---------- Responsive ---------- */
     /* Large high-resolution screens get an extra-sharp cover */
     @media (min-width: 1261px) and (min-resolution: 2dppx) {
-      .cover { background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-xl.jpg?v=1"); --night-photo: url("images/cover-night-xl.jpg?v=1"); }
+      .cover { --photo: url("images/cover-xl.jpg?v=1"); --night-photo: url("images/cover-night-xl.jpg?v=1"); }
     }
     /* Tablets: a touch more sky so the title clears the peaks */
     @media (min-width: 641px) and (max-width: 1260px) {
       .cover {
-        height: max(18.3rem, 28.333vw); background-size: auto, max(100%, 43rem) auto;
-        background-position: 0 0, center min(0px, calc(-.34 * (50vw - max(21.5rem, 33.333vw))));
+        height: max(18.3rem, 28.333vw); --size: max(100%, 43rem) auto;
+        --at: center min(0px, calc(-.34 * (50vw - max(21.5rem, 33.333vw))));
       }
       .cover__inner { padding-top: calc(4.08vw + 2rem); }
     }
@@ -445,8 +524,8 @@
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; align-items: start; }
       .plate { max-width: 10rem; margin: -2.5rem auto 0; }
       .cover {
-        height: 20.4rem; background-position: 0 0, 100% 0; background-size: auto, auto 24rem;
-        background-image: linear-gradient(to bottom, rgba(10, 18, 34, .10) 0%, rgba(10, 18, 34, 0) 35%), url("images/cover-sm.jpg?v=3");
+        height: 20.4rem; --at: 100% 0; --size: auto 24rem;
+        --photo: url("images/cover-sm.jpg?v=3");
         --night-photo: url("images/cover-night-sm.jpg?v=1");
       }
       .cover__inner { justify-content: center; padding: 5.3rem 1rem 0; }
@@ -456,9 +535,15 @@
       .ledger .when { padding-top: 0; }
       .folio > h2 .note { display: block; margin-left: 0; }
     }
-    @media print {
+    @media print {   /* always the day colours on paper */
+      :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+        color-scheme: light; transition: none;
+        --is-night: 0; --paper: #f9f7f3; --paper-raised: #fffefb; --ink: #1c1b19; --ink-2: #48443d; --ink-3: #6a6359; --rule: #e2ddd3; --rule-strong: #1c1b19; --accent: #23426e; --accent-hover: #142c4e; --accent-tint: #e7ecf3; --title: #85531f; --ring: #df8b44; --name: #1c1b19; --byline: #23426e; --highlight: #f1ede4;
+      }
       .nav, .to-top { display: none; }
       body { background: #fff; }
+      body::before, body::after, html::after { display: none; }
+      .cover { --reveal: 1 !important; }
     }
   </style>
 </head>
@@ -610,7 +695,7 @@
         <div class="reel"><video src="images/wound-healing.mp4" poster="images/wound-healing.webp" muted loop playsinline preload="none" aria-label="Animated overview of Wound Healing Prediction"></video></div>
         <div>
           <h4 class="title">Machine Learning for Prognostication: Harnessing Chronic Wound Registry Data for Predicting Wound Healing Outcomes</h4>
-          <div class="authors"><strong>Richmond J. X. Sin</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
+          <div class="authors"><strong>Richmond Sin Jing Xuan</strong>, Ruchir Srivastava, Ee Ping Ong, David Y. Y. Tan, Jingxian Zhang, Kyaw Kyar Toe, Priya Bishnoi, Yi Zhen Ng, Rosa Q. Y. So</div>
           <div class="venue"><span class="status">RAAI 2024</span><a href="https://ieeexplore.ieee.org/document/10949549/" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://richmondsin.github.io/Wound-Healing-Prediction/" target="_blank" rel="noopener">Page</a></div>
           <div class="tags"><span>#Healthcare</span><span>#Machine Learning</span></div>
           <p class="summary">A gradient boosting model that uses data from a patient's first visit to predict whether a chronic wound heals within 1, 3, or 6 months (AUC 0.80, 0.74, 0.70). Work done at A*STAR.</p>
@@ -784,13 +869,18 @@
       <path d="M-8 9 62 0-42 43Z" fill="#fff2d6"/>
     </g>
   </symbol>
+  <symbol id="star" viewBox="-20 -20 40 40">
+    <path d="M0-19C1-4 4-1 19 0 4 1 1 4 0 19-1 4-4 1-19 0-4-1-1-4 0-19Z" fill="#eafff8"/>
+    <circle r="2.6" fill="#fff"/>
+  </symbol>
 </svg>
 <button class="to-top" id="toTop" aria-label="Fly back to top" title="Fly back to top" tabindex="-1">
   <svg class="meter" viewBox="0 0 52 52" fill="none" aria-hidden="true">
     <circle cx="26" cy="26" r="24" stroke="var(--rule)" stroke-width="2"/>
-    <circle cx="26" cy="26" r="24" pathLength="100" id="read" stroke="#df8b44" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <circle cx="26" cy="26" r="24" pathLength="100" id="read" stroke="var(--ring)" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
   </svg>
   <svg class="fly-icon" aria-hidden="true"><use href="#glider"/></svg>
+  <svg class="star-icon" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#star" x="-20" y="-20" width="40" height="40"/></svg>
 </button>
 
 <script>

@@ -20,7 +20,8 @@ Page content and styles are in `index.html`. Sections are marked with `<!-- ====
   Set each milestone’s duration with `data-seconds`. The final transition to the photo takes one second.
   The intro plays once on a fresh homepage visit or refresh. Visitors can pause or skip it.
   Test both themes, phone and desktop layouts, and reduced motion. The photo is the fallback without JavaScript.
-- **Back to top** — `flight.js` takes the plane back to the Alps photo and restores the homepage URL
+- **Dark mode:** the same journey is drawn as a constellation, under an aurora (`aurora.js`).
+- **Back to top** — `flight.js` takes the plane (at night, a shooting star) back to the Alps photo and restores the homepage URL
   without reloading the page. With reduced motion the return is instant.
 - **News:** add an `<li>` at the top of the News list.
 - **New paper:** copy an `<article class="pub">` block into the right year group in Publications

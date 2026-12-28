@@ -9,9 +9,10 @@ site within about a minute. There is no build step.
 
 - `index.html` — markup, inline CSS and page scripts.
   Sections are marked with `<!-- ===== Name ===== -->` comments.
+- `aurora.js` — the northern lights that dance over the cover in dark mode (hand-written WebGL2).
 - `alpine.js` — the illustrated opening and playback controls. No build step or external libraries.
 - `daynight.js` — the dark mode switch: flips the theme, rolls the moon in the toggle and draws the stars (hand-written WebGL2, no libraries).
-- `flight.js` — the reading progress ring and paper plane that takes visitors back to the cover.
+- `flight.js` — the reading progress ring and the way back to the cover: a paper plane by day, a shooting star at night.
 - `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `cover-night*.jpg` (the same, at night), `profile.jpg` (portrait),
   paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.mp4` + `.webp` poster, `multilingual-sae.mp4` + `.webp` poster, `wound-healing.mp4` + `.webp` poster).
   `post-reasoning.mp4` is the cover animation from the Post-Reasoning repo (`assets/post_reasoning_cover.gif`, rendered as MP4); its poster is the title card.
@@ -22,13 +23,15 @@ Check desktop, phone (375px) and dark mode before pushing.
 
 ## Design
 
-- Editorial look inspired by (not copied from) https://soujanyaporia.github.io: warm paper background,
+- Editorial look inspired by (not copied from) https://soujanyaporia.github.io: soft dawn-coloured paper background,
   section titles in a left margin column ("folio" layout), thin rules between sections.
 - Fonts (Google Fonts): **Cormorant Garamond 500** for the name on the cover; **Newsreader** for body text,
   section titles and paper titles; **Instrument Sans** for small labels, dates, links and tags.
 - Paper covers show a still poster. They play on hover, and on touch screens only the cover in view plays.
 - Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`.
 - Dark mode: tokens redefined under `prefers-color-scheme: dark` and `[data-theme="dark"]`; a toggle in the nav stores the choice in localStorage.
+- **Dark mode text** is cool white and grey with quiet blue links, and the paper titles are gold (`--title: #f0be8c`, the gold of the rule under the name).
+  The owner chose the gold and found green words unprofessional. Green belongs to the aurora only.
 - **The toggle:** modelled on a video the owner likes (x.com/sergizal/status/2137166712927592644). A small groove (60×26 px, phones 51×22)
   with a cratered moon that is a real 3D ball: it turns exactly as far as it rolls (`images/moon.webp` is a map of its surface) and is heavy,
   so it is slow to get going and long to come to rest (`rollMoon()`). `images/switch-moon.webp` holds two still pictures for before JavaScript.
@@ -39,7 +42,21 @@ Check desktop, phone (375px) and dark mode before pushing.
   from orange back to bright as they return to the sun.
 - **Dark mode cover:** `cover-night*.jpg` is the same photo under a purple starry sky, in `.cover::before`, and stays for as long as dark mode is on.
   The sky was separated pixel by pixel so the ridge stays natural, and stars are fine dots, never blobs.
-  **If the cover photo or its crop changes, the night versions must be remade.** In light mode they load once the page is quiet (`.night-ready`).
+  **If the cover photo or its crop changes, the night versions and `cover-sky.webp` must be remade.** In light mode they load once the page is quiet (`.night-ready`).
+- **Page background** (the owner found flat colours too plain, then asked for subtle): fixed layers behind everything, a hint of dawn by day (`body::before`)
+  and a deep night blue (`body::after`; not purple, and the owner found blue-green too green) with fine stars (`html::after`, faint behind the text so they never look like punctuation).
+  Small text keeps at least 4.5:1 contrast.
+- **Aurora:** dark mode only. Flowing curtains with fine rays, modelled on real footage. The owner did not want long, even bands: stretches light up,
+  drift, flare and go dark in their own time (`patch_`, `flare`, `dance` in `curtain()`). Green at the hem, then teal and blue, with touches of violet in the high rays and a rosy hem when it flares.
+  It runs only while the cover is on screen, is quieter behind the name, and stays in the sky through a mask of the photo's own ridge
+  (`images/cover-sky.webp`, same `--at` and `--size` as the photo). With reduced motion it is one still picture.
+  The opening draws the same picture behind its own mountains (`window.aurora`), quieter behind the words.
+- **The burst lights the aurora:** the two must read as one movement. `wakeAurora()` in `daynight.js` tells `aurora.wake()` how far the stars have come; the curtains light up
+  as the front reaches them, along the arms of the same swirl, first in the stars' orange and pink, then green. Before the first spark the sky stays dark. On the way back to light the stars take it with them.
+- **Day is the paper plane, night is the stars.** Back to top, the star flies exactly the plane's path (`curve` in `flight.js`). In the opening the night journey is a constellation that a point of light draws from star to star
+  (`constellation()` in `alpine.js`): one single line from 2021 to 2026, no branches, with the milestones in the same places as the plane's, so when the theme changes half-way
+  the curve bends into the line and the plane folds up into the star at the same spot, and back (`bend()`). The owner wants this smooth both ways.
+- There is no sun in the night opening; it fades out with the day (decided by the owner).
 - Decided by the owner: the cover photo must never move, no sun, moon or light rays over the mountains, and the opening keeps playing while the theme changes.
 - The page colours fade in step (typed with `@property`; give any new colour token one, and add it to the `:root` transition). Text colours flip when
   the paper passes the middle (`--flip`, set by `timeFlip()`, which repeats the curve and length of `--turn`; `FADE` in `alpine.js` has the same length).
@@ -61,14 +78,16 @@ Check desktop, phone (375px) and dark mode before pushing.
   If another size is ever needed, make it from `cover-xl.jpg`, the largest copy, and never enlarge it. The 6000×4000 original is
   kept by the owner outside this repo; only a different crop would need it.
 - Shape: `height: max(16.5rem, 28.333vw)` on desktop; tablets (641–1260px) and phones have their own rules. The photo is placed from the
-  top (fixed offsets, explicit `background-size`), so changing the height trims only the bottom and never moves the sky or the name.
+  top (fixed offsets in `--at`, explicit `--size`), so changing the height trims only the bottom and never moves the sky or the name.
   Do **not** use `aspect-ratio` + `min-height` here — it forced the cover wider than the screen on phones.
-- The photo ends in a clean edge (no fade into the page).
+- The foot of the photo, day and night, and the opening melt into the page (`--mist`, `--melt`). Keep it short and mostly below the cover (`--spill`): a longer fade ate into the mountains and the owner did not want that. The owner asked for this in place of the earlier clean edge.
+  While the opening plays, `--reveal` keeps the photo out of the opening's own fade (`--film-mist`).
+  Breakpoints set `--photo`, `--night-photo`, `--at` and `--size` on `.cover`; both layers use them, so they always line up.
 - `images/social.jpg` (1200×630) is the preview image for shared links: the same photo with the name and gold rule.
 - Only the name (`<h1>`) and a short gold rule sit on the cover. No subtitle (the bio already says PhD/NTU).
 - The name is centred vertically in the open sky and must never overlap the mountains, at any width.
   Its top padding is tuned per range (desktop `max(2.6rem, calc(7.32vw - 1.65rem))`, tablets `calc(4.08vw + 2rem)`, phones `5.3rem`; phone name size `min(2.05rem, 9.4vw)` so it fits at 320px).
-  If you change the cover photo, its framing (`background-position`), the cover height or the name size, re-verify at widths
+  If you change the cover photo, its framing (`--at`, `--size`), the cover height or the name size, re-verify at widths
   320, 375, 430, 660, 768, 1024, 1150, 1300, 1440, 1920 and 2560: map the photo's skyline into the cover box and check the
   gap between the name/rule and the peaks (it was ≥38px everywhere) and that `document.documentElement.scrollWidth` equals the viewport width.
 
@@ -81,7 +100,7 @@ Check desktop, phone (375px) and dark mode before pushing.
 ## Caching
 
 Images that get replaced keep their filename, so their links carry a version tag
-(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`, `social.jpg?v=1`, `lazy-agents.webp?v=2`, `cover-night.jpg?v=1`, `cover-night-sm.jpg?v=1`, `cover-night-xl.jpg?v=1`, `moon.webp?v=1`, `switch-moon.webp?v=1`). **Bump the tag whenever you replace a file**,
+(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`, `social.jpg?v=1`, `lazy-agents.webp?v=2`, `cover-night.jpg?v=1`, `cover-night-sm.jpg?v=1`, `cover-night-xl.jpg?v=1`, `moon.webp?v=1`, `cover-sky.webp?v=2`, `switch-moon.webp?v=1`). **Bump the tag whenever you replace a file**,
 or browsers keep showing the old one.
 
 ## Content rules (decided by the owner)
@@ -98,6 +117,7 @@ or browsers keep showing the old one.
 - The name appears on the cover. The menu bar has centred links and a dark mode button. On phones,
   Experience, Education and Awards are under More. No background music (tried and dropped).
 - Each paper has one venue label. Paper titles and covers are not links; the links are in the row below the authors.
+- Every paper lists the owner as "Richmond Sin Jing Xuan", including the wound healing one (IEEE prints "Richmond J. X. Sin").
 - The wound healing paper has no code or data online (confidential) and no PDF link.
 - Keep the writing plain: no em dashes in visible text.
 

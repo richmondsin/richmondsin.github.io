@@ -182,7 +182,7 @@ void main() {
   c = mix(c, vec3(1, .4, .6), ramp(.44, .58, age));
   c = mix(c, vec3(.66, .5, 1), ramp(.56, .72, age));
   c = mix(c, vec3(.9, .92, 1), ramp(.7, .88, age));
-  float paper = max(ramp(uCover - 6., uCover + 6., q.y), ramp(uBar + 6., uBar - 6., q.y));
+  float paper = max(ramp(uCover - 10., uCover + 40., q.y), ramp(uBar + 6., uBar - 6., q.y));
   c = mix(c, c * mix(vec3(.96, .5, .42), vec3(1, .8, .5), ramp(.3, .1, age)), uDay * paper);   // deeper on light paper
   a *= mix(1., mix(.62, .85, uDay), max(ramp(uCover - 8., uCover + 40., q.y), ramp(uBar + 6., uBar - 6., q.y)));   // softer over text
   vec2 box = max(abs(q - uName.xy - uName.zw * .5) - uName.zw * .5, 0.);
@@ -211,7 +211,8 @@ void main() {
     const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (w * h)));
     const disc = sun.getBoundingClientRect(), x = disc.left + disc.width / 2, y = disc.top + disc.height / 2;
     const name = [...cover.querySelectorAll('.byline, h1')].find(e => e.offsetWidth).getBoundingClientRect();
-    size = { w, h, count: small ? 1600 : 4200 };
+    const reach = 1.12 * Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+    size = { w, h, x, y, reach, count: small ? 1600 : 4200 };
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     canvas.width = Math.round(w * scale);
@@ -221,7 +222,7 @@ void main() {
     kit('uPixels', canvas.width, canvas.height);
     kit('uSun', x, y);
     kit('uRim', disc.width / 2);
-    kit('uReach', 1.12 * Math.hypot(Math.max(x, w - x), Math.max(y, h - y)));
+    kit('uReach', reach);
     kit('uThick', small ? .75 : .9);
     kit('uLong', small ? 16 : 24);
     kit('uBar', button.closest('.nav').getBoundingClientRect().bottom);
@@ -241,6 +242,15 @@ void main() {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, size.count);
   }
 
+  // The stars light the aurora as they reach it, and take its light back with them.
+  function wakeAurora() {
+    const age = (run.q - START) / (1 - START), rest = clamp((run.q - .5) / .5);
+    // On the way back it runs a little ahead of them (run.lead), while the sky is still dark enough to see it go.
+    const front = size.reach * (1 - Math.exp(-2.7 * age)) ** (1 + 2 * run.lead);
+    const settled = 1 - (1 - rest * rest * (3 - 2 * rest) * (1 - run.lead)) * run.show;
+    window.aurora?.wake?.({ x: size.x, y: size.y, front, settled, way: run.dark ? 1 : -1 });
+  }
+
   // The stars slow down as they spread, so played straight back they would creep at first. Instead they set off
   // at once, and the nearer they get the harder the sun pulls, until the last of them are sucked in.
   function homeward(q) {
@@ -251,12 +261,14 @@ void main() {
   // One loop moves the moon and the stars. run.q stays put until only a sliver of the sun is left.
   function begin(dark) {
     if (document.hidden) return finish();
-    run ||= dark ? { q: START, speed: 0, show: 1, last: performance.now() }
-      : { q: .82, speed: homeward(.82), show: 0, last: performance.now() };   // out where they can be seen, already moving
+    run ||= dark ? { q: START, speed: 0, show: 1, lead: 0, last: performance.now() }
+      : { q: .82, speed: homeward(.82), show: 0, lead: 0, last: performance.now() };   // out where they can be seen, already moving
     run.dark = dark;
+    run.stars = Boolean(kit);   // if they get ready later, they wait for the next click
     if (kit) {
       if (!canvas.isConnected) document.body.append(canvas);
       measure();
+      wakeAurora();
     }
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(tick);
@@ -268,17 +280,20 @@ void main() {
     if (dark && run.q === START) run.speed = moon.x < SLIVER ? 0 : goal;
     else run.speed += (goal - run.speed) * (1 - Math.exp(-dt / .05));   // turning round takes a twentieth of a second
     run.show = Math.min(1, run.show + dt / .09);
+    run.lead += ((dark ? 0 : 1) - run.lead) * (1 - Math.exp(-dt / .15));
     const before = run.q;
     run.q = Math.min(1, Math.max(START, run.q + run.speed * dt));
     if (!dark && before > .17 && run.q <= .17) sun.animate?.({ filter: ['brightness(1)', 'brightness(1.35)', 'brightness(1)'], scale: ['1', '1.12', '1'] }, 420);   // they are back
     const flying = dark ? run.q < 1 : run.q > START;
-    if (!rolling && (!flying || !kit)) return finish();
-    if (kit) draw();
+    const stars = run.stars && kit;
+    if (!rolling && (!flying || !stars)) return finish();
+    if (stars) draw(), wakeAurora();
     frame = requestAnimationFrame(tick);
   }
   function finish() {
     cancelAnimationFrame(frame);
     run = null;
+    window.aurora?.wake?.(null);
     canvas.remove();
     canvas.width = canvas.height = 1;
     placeMoon();
@@ -311,8 +326,8 @@ void main() {
   canvas.addEventListener('webglcontextrestored', prepare);
   ball.addEventListener('webglcontextlost', e => { e.preventDefault(); moon.set = null; ball.remove(); });
   ball.addEventListener('webglcontextrestored', prepareMoon);
-  addEventListener('resize', () => { showMoon(); if (run && kit) measure(); });
-  addEventListener('scroll', () => { if (run && kit) kit('uCover', cover.getBoundingClientRect().bottom); }, { passive: true });
+  addEventListener('resize', () => { showMoon(); if (run?.stars && kit) measure(); });
+  addEventListener('scroll', () => { if (run?.stars && kit) kit('uCover', cover.getBoundingClientRect().bottom); }, { passive: true });
   addEventListener('pagehide', finish);
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
   system.addEventListener('change', () => { sync(); if (!run) placeMoon(); });
