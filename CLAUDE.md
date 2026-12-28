@@ -10,8 +10,9 @@ site within about a minute. There is no build step.
 - `index.html` — markup, inline CSS and page scripts.
   Sections are marked with `<!-- ===== Name ===== -->` comments.
 - `alpine.js` — the illustrated opening and playback controls. No build step or external libraries.
+- `daynight.js` — the dark mode switch: flips the theme, rolls the moon in the toggle and draws the stars (hand-written WebGL2, no libraries).
 - `flight.js` — the reading progress ring and paper plane that takes visitors back to the cover.
-- `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `profile.jpg` (portrait),
+- `images/` — `cover.jpg`, `cover-sm.jpg`, `cover-xl.jpg` (mountain cover), `cover-night*.jpg` (the same, at night), `profile.jpg` (portrait),
   paper thumbnails (`lazy-agents.mp4` + `.webp` poster, `post-reasoning.mp4` + `.webp` poster, `multilingual-sae.mp4` + `.webp` poster, `wound-healing.mp4` + `.webp` poster).
   `post-reasoning.mp4` is the cover animation from the Post-Reasoning repo (`assets/post_reasoning_cover.gif`, rendered as MP4); its poster is the title card.
 - `README.md` — short how-to for the owner.
@@ -28,6 +29,21 @@ Check desktop, phone (375px) and dark mode before pushing.
 - Paper covers show a still poster. They play on hover, and on touch screens only the cover in view plays.
 - Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`.
 - Dark mode: tokens redefined under `prefers-color-scheme: dark` and `[data-theme="dark"]`; a toggle in the nav stores the choice in localStorage.
+- **The toggle:** modelled on a video the owner likes (x.com/sergizal/status/2137166712927592644). A small groove (60×26 px, phones 51×22)
+  with a cratered moon that is a real 3D ball: it turns exactly as far as it rolls (`images/moon.webp` is a map of its surface) and is heavy,
+  so it is slow to get going and long to come to rest (`rollMoon()`). `images/switch-moon.webp` holds two still pictures for before JavaScript.
+- **To dark:** the moon rolls over the sun in one heavy, unbroken movement. Night starts to fall when it touches the sun (`TOUCH`, through `--wait`).
+  The sparks fly only when a sliver of the sun is left (`SLIVER`), evenly from all around its rim, never as a burst of light.
+  They curl into an even, round swirl over the whole window, go from white-hot to orange, pink and violet, then rest as small dots.
+- **To light:** the same path played backwards, streaks still pointing outwards, starting at once, then pulled in harder and harder until the sun sucks in the last of them (`homeward()`),
+  from orange back to bright as they return to the sun.
+- **Dark mode cover:** `cover-night*.jpg` is the same photo under a purple starry sky, in `.cover::before`, and stays for as long as dark mode is on.
+  The sky was separated pixel by pixel so the ridge stays natural, and stars are fine dots, never blobs.
+  **If the cover photo or its crop changes, the night versions must be remade.** In light mode they load once the page is quiet (`.night-ready`).
+- Decided by the owner: the cover photo must never move, no sun, moon or light rays over the mountains, and the opening keeps playing while the theme changes.
+- The page colours fade in step (typed with `@property`; give any new colour token one, and add it to the `:root` transition). Text colours flip when
+  the paper passes the middle (`--flip`, set by `timeFlip()`, which repeats the curve and length of `--turn`; `FADE` in `alpine.js` has the same length).
+  Without WebGL the page and photo just fade. With reduced motion the theme changes at once.
 
 ## Cover (top of page)
 
@@ -36,7 +52,8 @@ Check desktop, phone (375px) and dark mode before pushing.
   `data-year` marks the start of that chapter on the flight path.
   The opening takes its byline from the heading, then fades into the original cover. It plays once on
   a fresh homepage visit or refresh. Direct section links, history navigation and reduced motion bypass
-  playback. The static photo and name remain visible without JavaScript.
+  playback. Changing the theme mid-flight fades the scene between day and night (`FADE` in `alpine.js`) without pausing or
+  restarting the plane, so keep both palettes and the same terrain seed. The static photo and name remain visible without JavaScript.
 - The return flight ends on the Alps photo. It replaces the current URL with `/` without reloading
   the page or replaying the intro. Reduced motion skips the flight and scrolls to the top immediately.
 - Photo: the owner's twilight Alps shot. **Use the copies in `images/`; the owner does not plan to change the photo.**
@@ -64,7 +81,7 @@ Check desktop, phone (375px) and dark mode before pushing.
 ## Caching
 
 Images that get replaced keep their filename, so their links carry a version tag
-(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`, `social.jpg?v=1`, `lazy-agents.webp?v=2`). **Bump the tag whenever you replace a file**,
+(`profile.jpg?v=3`, `cover.jpg?v=3`, `cover-sm.jpg?v=3`, `cover-xl.jpg?v=1`, `multilingual-sae.mp4?v=2`, `multilingual-sae.webp?v=2`, `social.jpg?v=1`, `lazy-agents.webp?v=2`, `cover-night.jpg?v=1`, `cover-night-sm.jpg?v=1`, `cover-night-xl.jpg?v=1`, `moon.webp?v=1`, `switch-moon.webp?v=1`). **Bump the tag whenever you replace a file**,
 or browsers keep showing the old one.
 
 ## Content rules (decided by the owner)
