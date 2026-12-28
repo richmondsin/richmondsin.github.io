@@ -42,6 +42,7 @@
     @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: #e7ecf3; }
     @property --title { syntax: "<color>"; inherits: true; initial-value: #85531f; }
     @property --ring { syntax: "<color>"; inherits: true; initial-value: #df8b44; }
+    @property --under-name { syntax: "<color>"; inherits: true; initial-value: #f0be8c; }
     @property --name { syntax: "<color>"; inherits: true; initial-value: #1c1b19; }
     @property --byline { syntax: "<color>"; inherits: true; initial-value: #23426e; }
     @property --highlight { syntax: "<color>"; inherits: true; initial-value: #f1ede4; }
@@ -60,6 +61,7 @@
       --accent-hover: #142c4e;
       --accent-tint: #e7ecf3;
       --title: #85531f;
+      --under-name: #f0be8c;
       --ring: #df8b44;
       --name: #1c1b19;
       --byline: #23426e;
@@ -77,6 +79,7 @@
       :root:not([data-theme="light"]) {
         color-scheme: dark;
         --is-night: 1;
+        --sway: running;
         --paper: #0b141d;
         --paper-raised: #13202d;
         --ink: #e4ebf1;
@@ -88,6 +91,7 @@
         --accent-hover: #c4e6f8;
         --accent-tint: #162b3f;
         --title: #f0be8c;
+        --under-name: #a8cfe8;
         --ring: #8ecbee;
         --name: #f5f9fc;
         --byline: #fbfaf7;
@@ -98,6 +102,7 @@
     :root[data-theme="dark"] {
       color-scheme: dark;
       --is-night: 1;
+      --sway: running;
       --paper: #0b141d;
       --paper-raised: #13202d;
       --ink: #e4ebf1;
@@ -109,6 +114,7 @@
       --accent-hover: #c4e6f8;
       --accent-tint: #162b3f;
       --title: #f0be8c;
+      --under-name: #a8cfe8;
       --ring: #8ecbee;
       --name: #f5f9fc;
       --byline: #fbfaf7;
@@ -124,7 +130,7 @@
         --ink-turn: 0s var(--flip, 1s);
         transition: --paper var(--turn), --paper-raised var(--turn), --rule var(--turn), --accent-tint var(--turn), --highlight var(--turn),
           --ink var(--ink-turn), --ink-2 var(--ink-turn), --ink-3 var(--ink-turn), --rule-strong var(--ink-turn), --accent var(--ink-turn),
-          --accent-hover var(--ink-turn), --title var(--ink-turn), --ring var(--ink-turn), --name var(--ink-turn), --byline var(--ink-turn);
+          --accent-hover var(--ink-turn), --title var(--ink-turn), --ring var(--ink-turn), --under-name var(--turn), --name var(--ink-turn), --byline var(--ink-turn);
       }
     }
 
@@ -217,6 +223,18 @@
         radial-gradient(circle at 8% 47%, #fff9 0 .5px, transparent 1px),
         radial-gradient(circle at 76% 50%, rgba(255, 190, 120, .8) 24%, rgba(190, 110, 110, .32) 38%, transparent 62%),
         linear-gradient(#050a18, #14244a 52%, #3a3560 72%);
+    }
+    /* One faint wisp of the northern lights, high in the groove. It appears as the moon meets the sun. */
+    .day-night .dusk::before {
+      content: ""; position: absolute; inset: 6% 44% 56% 8%; opacity: calc(1.5 * var(--night) - 1);
+      background: linear-gradient(to top, transparent, rgba(70, 214, 150, .75) 28%, rgba(60, 150, 170, .3) 60%, transparent);
+      -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #0008 48%, #000c 66%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #0008 48%, #000c 66%, transparent);
+      transform: rotate(-9deg);
+      animation: sway 9s ease-in-out infinite alternate; animation-play-state: var(--sway, paused);
+    }
+    @keyframes sway {
+      from { transform: translateX(-6%) rotate(-12deg) skewX(-14deg); }
+      to { transform: translateX(8%) rotate(-3deg) skewX(12deg); }
     }
     .day-night .groove .sun {
       inset: 50% auto auto calc(100% - var(--h) / 2); width: calc(var(--d) * .92); height: calc(var(--d) * .92);
@@ -326,7 +344,7 @@
       font-size: clamp(2.2rem, 3.8vw, 4.4rem); margin: 0; white-space: nowrap;
     }
     .nobr { white-space: nowrap; }
-    .cover__rule, .byline::after { width: 4.5rem; height: 2px; background: #f0be8c; margin: 1.05rem auto .85rem; border: 0; }
+    .cover__rule, .byline::after { width: 4.5rem; height: 2px; background: var(--under-name); margin: 1.05rem auto .85rem; border: 0; }
 
     /* The film shares the photo's frame. The original cover is always underneath. */
     .opening {
@@ -475,6 +493,7 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
+      .day-night .dusk::before { animation: none; }
       .to-top, .fly-icon, .star-icon { transition: none; }
       .to-top:hover .fly-icon, .to-top:focus-visible .fly-icon { transform: rotate(-62deg); }
       .to-top:hover .star-icon, .to-top:focus-visible .star-icon { transform: none; }
@@ -538,7 +557,7 @@
     @media print {   /* always the day colours on paper */
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
         color-scheme: light; transition: none;
-        --is-night: 0; --paper: #f9f7f3; --paper-raised: #fffefb; --ink: #1c1b19; --ink-2: #48443d; --ink-3: #6a6359; --rule: #e2ddd3; --rule-strong: #1c1b19; --accent: #23426e; --accent-hover: #142c4e; --accent-tint: #e7ecf3; --title: #85531f; --ring: #df8b44; --name: #1c1b19; --byline: #23426e; --highlight: #f1ede4;
+        --is-night: 0; --paper: #f9f7f3; --paper-raised: #fffefb; --ink: #1c1b19; --ink-2: #48443d; --ink-3: #6a6359; --rule: #e2ddd3; --rule-strong: #1c1b19; --accent: #23426e; --accent-hover: #142c4e; --accent-tint: #e7ecf3; --title: #85531f; --under-name: #f0be8c; --ring: #df8b44; --name: #1c1b19; --byline: #23426e; --highlight: #f1ede4;
       }
       .nav, .to-top { display: none; }
       body { background: #fff; }

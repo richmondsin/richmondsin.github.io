@@ -28,13 +28,14 @@ Check desktop, phone (375px) and dark mode before pushing.
 - Fonts (Google Fonts): **Cormorant Garamond 500** for the name on the cover; **Newsreader** for body text,
   section titles and paper titles; **Instrument Sans** for small labels, dates, links and tags.
 - Paper covers show a still poster. They play on hover, and on touch screens only the cover in view plays.
-- Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`.
+- Accent colour `--accent: #23426e` (deep ink blue); gold rule under the name `#f0be8c`, icy blue `#a8cfe8` in dark mode, where the owner found the gold line out of place (`--under-name`).
 - Dark mode: tokens redefined under `prefers-color-scheme: dark` and `[data-theme="dark"]`; a toggle in the nav stores the choice in localStorage.
-- **Dark mode text** is cool white and grey with quiet blue links, and the paper titles are gold (`--title: #f0be8c`, the gold of the rule under the name).
+- **Dark mode text** is cool white and grey with quiet blue links, and the paper titles are gold (`--title: #f0be8c`).
   The owner chose the gold and found green words unprofessional. Green belongs to the aurora only.
 - **The toggle:** modelled on a video the owner likes (x.com/sergizal/status/2137166712927592644). A small groove (60×26 px, phones 51×22)
   with a cratered moon that is a real 3D ball: it turns exactly as far as it rolls (`images/moon.webp` is a map of its surface) and is heavy,
   so it is slow to get going and long to come to rest (`rollMoon()`). `images/switch-moon.webp` holds two still pictures for before JavaScript.
+  After dark one faint wisp of northern lights sways high in the groove (`.dusk::before`, CSS only). Keep it a hint: the owner found a groove full of aurora too much.
 - **To dark:** the moon rolls over the sun in one heavy, unbroken movement. Night starts to fall when it touches the sun (`TOUCH`, through `--wait`).
   The sparks fly only when a sliver of the sun is left (`SLIVER`), evenly from all around its rim, never as a burst of light.
   They curl into an even, round swirl over the whole window, go from white-hot to orange, pink and violet, then rest as small dots.
